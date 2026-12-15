@@ -318,7 +318,7 @@ function renderBaek() {
   drawBaekList(pool);
 }
 function drawBaekList(pool) {
-  const shown = pool.filter((x) => (!sgg || x.g === sgg) && (!kw || (x.n + x.k + x.a).includes(kw)));
+  const shown = pool.filter((x) => (!sgg || x.g === sgg || x.g.startsWith(sgg + " ")) && (!kw || (x.n + x.k + x.a).includes(kw)));
   $("status").textContent = `${cur ? FULL[cur] : "전국"}${sgg ? " " + sgg : ""} 백년가게(음식점) ${shown.length}곳 · 30년 이상 운영, 중소벤처기업부 인증`;
   $("list").innerHTML = shown.slice(0, 400).map((x) => `<li><span class="badge100">백년</span><div class="it">
     <div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.a)}${x.k ? " · " + esc(x.k) : ""}${x.t ? " · " + esc(x.t) : ""}</div>${links(x.n, x.g)}</div></li>`).join("")
@@ -417,7 +417,8 @@ async function doSearch(q) {
   if (Array.isArray(r)) {
     selectRegion(r[0]); setTab("baek");
     const opts = [...$("sggSel").options].map((o) => o.value), want = opts.find((o) => o === r[1]) || opts.find((o) => o.startsWith(r[1]));
-    if (want) { sgg = want; $("sggSel").value = want; drawBaekList(BAEK.filter((x) => x.s === r[0])); }
+    const many = opts.filter((o) => o.startsWith(r[1] + " ")).length > 1;
+    if (want) { sgg = many ? r[1] : want; $("sggSel").value = many ? "" : want; drawBaekList(BAEK.filter((x) => x.s === r[0])); }
     $("rSub").textContent = `${q} 백년가게를 보여드려요 · '주변 음식점' 탭에서 이 동네 음식점도 볼 수 있어요`;
     return;
   }
