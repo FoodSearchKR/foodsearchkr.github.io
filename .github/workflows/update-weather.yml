@@ -1,0 +1,19 @@
+# 3시간마다 지역 날씨(data/weather.json) 갱신
+name: update-weather
+on:
+  schedule:
+    - cron: "15 */3 * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/update_weather.py
+      - run: |
+          git config user.name "weather-bot"
+          git config user.email "weather-bot@users.noreply.github.com"
+          git add data/weather.json
+          git diff --cached --quiet || (git commit -m "날씨 갱신" && git push)
