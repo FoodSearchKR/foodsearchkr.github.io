@@ -148,6 +148,8 @@ def upload(video, region, places):
 
 
 def main():
+    if not os.environ.get("YT_REFRESH_TOKEN") and os.environ.get("DRY_RUN") != "1":
+        print("유튜브 연결(YT_REFRESH_TOKEN)이 아직 없어서 오늘은 건너뜁니다."); return
     today = datetime.date.today()
     region, lat, lon = REGIONS[today.toordinal() % len(REGIONS)]
     places = pick_five(fetch_places(lat, lon), today.isoformat())
