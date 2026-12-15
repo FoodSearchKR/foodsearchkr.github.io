@@ -73,6 +73,14 @@
   .it .cmt { font-size:13px; margin-top:4px; }
   .it .links a { font-size:12px; margin-right:8px; color:#1c7ed6; text-decoration:none; }
   .empty { color:var(--muted); font-size:14px; }
+  .pbadge { flex:none; width:24px; height:24px; border-radius:6px; background:#1c7ed6; color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:1px; }
+  .pbadge.free { background:#2f9e44; }
+  .pinfo { font-size:12px; color:#1864ab; margin-top:4px; }
+  .pinfo b { color:#2f9e44; }
+  .pbtn { font-size:12px; border:1px solid #a5d8ff; background:#e7f5ff; color:#1864ab; border-radius:6px; padding:2px 8px; margin-top:5px; }
+  .tools label { font-size:13px; display:flex; align-items:center; gap:3px; }
+  .pmark { background:#1c7ed6; color:#fff; font-weight:900; font-size:11px; border-radius:4px; text-align:center; line-height:16px; border:1px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.4); }
+  .pmark.free { background:#2f9e44; }
   .ad-slot { margin:8px 12px 12px; min-height:60px; border:1px dashed #ced4da; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#adb5bd; font-size:12px; }
   .mapbox { border:1px solid var(--line); border-radius:14px; position:relative; overflow:hidden; background:linear-gradient(180deg,#e7f5ff,#f8fbff); height:720px; }
   .mapbox .hint { position:absolute; left:16px; top:14px; font-size:13px; font-weight:700; color:#1971c2; background:rgba(255,255,255,.85); padding:6px 10px; border-radius:8px; z-index:2; }
@@ -109,12 +117,12 @@
 <div class="top">
   <div class="nav">
     <a class="logo" href="./">FoodSearch KR<small>전국 맛집 지도</small></a>
-    <div class="menu"><a href="#map">맛집 지도</a><a href="#" data-tab="top">지역 TOP10</a><a href="#" data-tab="baek">백년가게</a><a href="#regions">지역 바로가기</a></div>
+    <div class="menu"><a href="#map">맛집 지도</a><a href="#" data-tab="top">지역 TOP10</a><a href="#" data-tab="baek">백년가게</a><a href="#" data-tab="park">주차장</a><a href="#regions">지역 바로가기</a></div>
   </div>
   <div class="hero">
     <div>
       <h1>오늘 어디서 먹지?<br>지도에서 지역만 누르세요</h1>
-      <p>지역별 맛집 TOP10 · 정부 인증 백년가게 <b id="baekTotal">1,100여</b>곳 · 오늘 날씨까지 한 번에</p>
+      <p>지역별 맛집 TOP10 · 정부 인증 백년가게 <b id="baekTotal">1,100여</b>곳 · 전국 주차장 <b>18,900여</b>곳 · 오늘 날씨까지 한 번에</p>
       <form class="bigsearch" id="searchForm">
         <input id="q" placeholder="지역·동네 검색 (예: 전주, 해운대, 성수동, 강남역)" autocomplete="off">
         <button>검색</button>
@@ -137,6 +145,7 @@
       <button data-t="top" class="on">맛집 TOP10</button>
       <button data-t="baek">백년가게</button>
       <button data-t="near">주변 음식점</button>
+      <button data-t="park">주차장</button>
     </div>
     <div class="tools" id="tools" style="display:none"></div>
     <div class="status" id="status"></div>
@@ -161,6 +170,7 @@
 
 <footer><div class="in">
   <div>백년가게: 중소벤처기업부·소상공인시장진흥공단 지정 현황 (공공데이터포털, 2026-08-20 기준, 이용허락범위 제한 없음). 음식점 여부는 업체명·업종으로 분류해 일부 오차가 있을 수 있어요.</div>
+  <div>주차장: 국토교통부·지방자치단체 전국주차장정보표준데이터 (공공데이터포털, 이용허락범위 제한 없음). 요금은 고시 기준이라 현장 요금과 다를 수 있고, 실시간 빈자리 정보는 아니에요.</div>
   <div>날씨: <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0) · 상세 지도·주변 음식점: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) · 행정구역 경계: Natural Earth</div>
   <div>TOP10은 운영자가 직접 방문해 고른 목록이며 광고·협찬을 받지 않았어요. 영업시간·정보는 바뀔 수 있으니 방문 전 확인하세요. · <a href="privacy.html">개인정보처리방침</a></div>
 </div></footer>
@@ -245,8 +255,9 @@ function todayPick() {
   const qy = encodeURIComponent(p.n + " " + p.a.split(" ").slice(0, 3).join(" "));
   $("todayPick").innerHTML = `<div class="lbl">오늘의 백년가게 · 30년 넘게 이어온 가게</div>
     <div class="nm">${esc(p.n)}</div><div class="ad">${esc(p.a)}${p.k ? " · " + esc(p.k) : ""}</div>
-    <div class="row"><a href="https://map.naver.com/p/search/${qy}" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/?q=${qy}" target="_blank" rel="noopener">카카오맵</a><button id="pickGo">이 지역 백년가게 더 보기</button></div>`;
+    <div class="row"><a href="https://map.naver.com/p/search/${qy}" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/?q=${qy}" target="_blank" rel="noopener">카카오맵</a><button id="pickPark">🅿 주변 주차장</button><button id="pickGo">이 지역 더 보기</button></div>`;
   $("pickGo").onclick = () => { selectRegion(p.s); sgg = p.g; setTab("baek"); scrollToMap(); };
+  $("pickPark").onclick = () => { scrollToMap(); parkNearAddress(p); };
 }
 function scrollToMap() { $("map").scrollIntoView({ behavior: "smooth" }); }
 
@@ -270,9 +281,9 @@ function selectRegion(k) {
 function setTab(t) {
   tab = t;
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
-  if (t === "top") renderTop(); else if (t === "baek") renderBaek();
+  if (t === "top") renderTop(); else if (t === "baek") renderBaek(); else if (t === "park") renderPark();
 }
-document.querySelector(".tabs").onclick = (e) => { const t = e.target.dataset.t; if (!t) return; if (t === "near") nearFromRegion(); else { showKorea(); setTab(t); } };
+document.querySelector(".tabs").onclick = (e) => { const t = e.target.dataset.t; if (!t) return; if (t === "near") nearFromRegion(); else { if (pLayer) pLayer.clearLayers(); showKorea(); setTab(t); } };
 document.querySelectorAll(".menu a[data-tab]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); showKorea(); setTab(a.dataset.tab); scrollToMap(); }));
 function links(name, area) {
   const qy = encodeURIComponent(name + " " + (area || ""));
@@ -321,8 +332,89 @@ function drawBaekList(pool) {
   const shown = pool.filter((x) => (!sgg || x.g === sgg || x.g.startsWith(sgg + " ")) && (!kw || (x.n + x.k + x.a).includes(kw)));
   $("status").textContent = `${cur ? FULL[cur] : "전국"}${sgg ? " " + sgg : ""} 백년가게(음식점) ${shown.length}곳 · 30년 이상 운영, 중소벤처기업부 인증`;
   $("list").innerHTML = shown.slice(0, 400).map((x) => `<li><span class="badge100">백년</span><div class="it">
-    <div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.a)}${x.k ? " · " + esc(x.k) : ""}${x.t ? " · " + esc(x.t) : ""}</div>${links(x.n, x.g)}</div></li>`).join("")
+    <div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.a)}${x.k ? " · " + esc(x.k) : ""}${x.t ? " · " + esc(x.t) : ""}</div>${links(x.n, x.g)}<button class="pbtn" data-bk="${BAEK.indexOf(x)}">🅿 주변 주차장</button></div></li>`).join("")
     || `<li class="empty">조건에 맞는 백년가게가 없어요.</li>`;
+}
+
+// ===== 주차장 (전국주차장정보표준데이터) =====
+// 행: [이름, 위도, 경도, 공영/민영, 노상/노외/부설, 면수, 무료/유료/혼합, 기본시간, 기본요금, 추가시간, 추가요금, 1일권, 평일운영시간, 운영요일, 전화, 주소, 시군구]
+const PARK = {};
+async function loadPark(s) {
+  if (!PARK[s]) PARK[s] = fetch(`data/parking/${s}.json`).then((r) => r.json()).catch(() => []);
+  return PARK[s];
+}
+const won = (v) => (+v).toLocaleString() + "원";
+function feeTxt(r) {
+  if (r[6] === "무료") return "<b>무료</b>";
+  let t = r[6] === "혼합" ? "일부 유료" : "유료";
+  if (r[7] && +r[8] > 0) t += ` · 기본 ${r[7]}분 ${won(r[8])}`;
+  if (r[9] && +r[10] > 0) t += ` · 추가 ${r[9]}분당 ${won(r[10])}`;
+  if (+r[11] > 0) t += ` · 1일 ${won(r[11])}`;
+  return t;
+}
+function distM(a, b, c, d) { const R = 6371000, x = (d - b) * Math.PI / 180 * Math.cos((a + c) / 2 * Math.PI / 180), y = (c - a) * Math.PI / 180; return Math.round(Math.sqrt(x * x + y * y) * R); }
+const fmtD = (m) => m < 1000 ? m + "m" : (m / 1000).toFixed(1) + "km";
+function parkLi(r, i, d) {
+  const qy = encodeURIComponent(r[15] || r[0]);
+  return `<li data-pk="${i}"><span class="pbadge ${r[6] === "무료" ? "free" : ""}">P</span><div class="it">
+    <div class="nm">${esc(r[0])}${d != null ? ` <span style="font-size:12px;color:#1c7ed6">${fmtD(d)}</span>` : ""}</div>
+    <div class="meta">${esc(r[3])}${r[4] ? " " + esc(r[4]) : ""}${r[5] ? ` · ${r[5]}면` : ""}${r[12] ? ` · 평일 ${esc(r[12])}` : ""}${r[14] ? " · " + esc(r[14]) : ""}</div>
+    <div class="pinfo">${feeTxt(r)}</div><div class="meta">${esc(r[15])}</div>
+    <div class="links"><a href="https://map.kakao.com/link/to/${encodeURIComponent(r[0])},${r[1]},${r[2]}" target="_blank" rel="noopener">카카오맵 길찾기</a><a href="https://map.naver.com/p/search/${qy}" target="_blank" rel="noopener">네이버지도</a></div></div></li>`;
+}
+let parkShown = [], pfree = false, pkw = "";
+async function renderPark() {
+  if (!cur) {
+    $("tools").style.display = "none"; $("status").textContent = "지도에서 지역을 먼저 골라주세요. 지역별 공영·민영 주차장과 요금을 보여드려요."; $("list").innerHTML = ""; return;
+  }
+  $("status").textContent = "주차장 정보를 불러오는 중...";
+  const all = await loadPark(cur);
+  if (tab !== "park") return;
+  const sggs = [...new Set(all.map((r) => r[16]))].filter(Boolean).sort();
+  if (sgg && !sggs.includes(sgg)) sgg = sggs.find((g) => sgg.includes(g) || g.includes(sgg)) || "";
+  $("tools").style.display = "flex";
+  $("tools").innerHTML = `<select id="psgg"><option value="">시·군·구 전체</option>${sggs.map((g) => `<option ${g === sgg ? "selected" : ""}>${esc(g)}</option>`).join("")}</select>
+    <label><input type="checkbox" id="pfree" ${pfree ? "checked" : ""}>무료만</label><input id="pkw" placeholder="주차장·동네 이름" value="${esc(pkw)}">`;
+  const draw = () => {
+    parkShown = all.filter((r) => (!sgg || r[16] === sgg) && (!pfree || r[6] === "무료") && (!pkw || (r[0] + r[15]).includes(pkw)));
+    $("status").textContent = `${FULL[cur]}${sgg ? " " + sgg : ""} 주차장 ${parkShown.length.toLocaleString()}곳 · 무료 ${parkShown.filter((r) => r[6] === "무료").length}곳 (요금은 고시 기준)`;
+    $("list").innerHTML = parkShown.slice(0, 300).map((r, i) => parkLi(r, i)).join("") || `<li class="empty">조건에 맞는 주차장이 없어요.</li>`;
+  };
+  $("psgg").onchange = (e) => { sgg = e.target.value; draw(); };
+  $("pfree").onchange = (e) => { pfree = e.target.checked; draw(); };
+  $("pkw").oninput = (e) => { pkw = e.target.value.trim(); draw(); };
+  draw();
+}
+let pLayer = null;
+function parkMarker(r) {
+  return L.marker([r[1], r[2]], { icon: L.divIcon({ className: "", html: `<div class="pmark ${r[6] === "무료" ? "free" : ""}">P</div>`, iconSize: [16, 16] }) })
+    .bindPopup(`<b>${esc(r[0])}</b><br>${esc(r[3])} ${esc(r[4])}${r[5] ? ` · ${r[5]}면` : ""}<br>${feeTxt(r)}${r[12] ? `<br>평일 ${esc(r[12])}` : ""}`);
+}
+function showParkOnMap(rows) {
+  ensureLeaflet(); if (!pLayer) pLayer = L.layerGroup().addTo(lmap);
+  pLayer.clearLayers(); rows.forEach((r) => parkMarker(r).addTo(pLayer));
+}
+// 백년가게 등 주소만 있는 가게: 주소 위치를 찾아 반경 1km 주차장
+async function parkNearAddress(x) {
+  cur = x.s; showDetail(); tab = "park";
+  document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === "park"));
+  $("tools").style.display = "none";
+  $("rTitle").textContent = x.n; $("rSub").textContent = `${x.a} 주변 주차장`;
+  $("status").textContent = "가게 위치를 찾는 중..."; $("list").innerHTML = "";
+  const tries = [x.a.replace(/\(.*?\)/g, "").replace(/,.*$/, "").trim(), x.a.split(/\s+/).slice(0, 4).join(" "), x.a.split(/\s+/).slice(0, 3).join(" ")];
+  let pt = null;
+  for (const q of tries) {
+    try { const j = await (await fetch("https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=1&q=" + encodeURIComponent(q))).json(); if (j.length) { pt = [+j[0].lat, +j[0].lon]; break; } } catch (_) {}
+  }
+  if (!pt) { $("status").textContent = "가게 위치를 찾지 못했어요. '주차장' 탭에서 시·군·구로 찾아보세요."; return; }
+  const all = await loadPark(x.s);
+  const near = all.map((r) => [r, distM(pt[0], pt[1], r[1], r[2])]).filter((v) => v[1] <= 1000).sort((a, b) => a[1] - b[1]).slice(0, 30);
+  parkShown = near.map((v) => v[0]);
+  lmap.setView(pt, 16); layer.clearLayers();
+  L.marker(pt).bindPopup(`<b>${esc(x.n)}</b>`).addTo(layer).openPopup();
+  showParkOnMap(parkShown);
+  $("status").textContent = near.length ? `${x.n} 반경 1km 주차장 ${near.length}곳 (가까운 순, 요금은 고시 기준)` : `${x.n} 반경 1km 안에 등록된 주차장이 없어요.`;
+  $("list").innerHTML = near.map((v, i) => parkLi(v[0], i, v[1])).join("");
 }
 
 // ===== 상세 지도 (주변 음식점, OpenStreetMap) =====
@@ -384,9 +476,26 @@ async function searchBounds(b, label) {
     $("status").textContent = places.length ? `${label} 주변 음식점 ${places.length}곳 (OpenStreetMap 등록 기준)` : `${label}에서 등록된 음식점을 찾지 못했어요.`;
     $("list").innerHTML = places.map((p) => `<li data-id="${p.id}"><div class="it"><div class="nm">${esc(p.name)}</div><div class="meta">${esc(p.cat)}${p.addr ? " · " + esc(p.addr) : ""}${p.hours ? " · " + esc(p.hours) : ""}</div>${links(p.name, p.addr || label)}</div></li>`).join("");
     for (const p of places) p.marker = L.circleMarker([p.lat, p.lng], { radius: 6, color: "#e8590c", fillOpacity: .8, weight: 2 }).bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.cat)}`).addTo(layer);
+    // 주변 주차장: 지도에 P 표시 + 음식점마다 가장 가까운 주차장
+    const c = L.latLngBounds([s, w], [n, e]).getCenter();
+    let best = null, bd = 1e9;
+    for (const [k, [la, lo]] of Object.entries(CENTER)) { const d = (la - c.lat) ** 2 + (lo - c.lng) ** 2; if (d < bd) { bd = d; best = k; } }
+    const pk = (await loadPark(best)).filter((r) => r[1] > s - 0.01 && r[1] < n + 0.01 && r[2] > w - 0.012 && r[2] < e + 0.012);
+    showParkOnMap(pk);
+    if (pk.length) {
+      $("status").textContent += ` · 주변 주차장 ${pk.length}곳(지도의 P)`;
+      for (const p of places) {
+        let nb = null, nd = 1e9;
+        for (const r of pk) { const d = distM(p.lat, p.lng, r[1], r[2]); if (d < nd) { nd = d; nb = r; } }
+        if (nb && nd <= 500) document.querySelector(`#list li[data-id="${p.id}"] .it`)?.insertAdjacentHTML("beforeend", `<div class="pinfo">🅿 ${esc(nb[0])} ${fmtD(nd)} · ${feeTxt(nb)}</div>`);
+      }
+    }
   } catch (err) { $("status").textContent = err.message; }
 }
 $("list").onclick = (e) => {
+  const pb = e.target.closest(".pbtn"); if (pb) { parkNearAddress(BAEK[+pb.dataset.bk]); return; }
+  const pl = e.target.closest("li[data-pk]");
+  if (pl && e.target.tagName !== "A") { const r = parkShown[+pl.dataset.pk]; if (r) { showDetail(); lmap.setView([r[1], r[2]], 17); showParkOnMap(parkShown.slice(0, 300)); pLayer.eachLayer((m) => { const ll = m.getLatLng(); if (ll.lat === r[1] && ll.lng === r[2]) m.openPopup(); }); } return; }
   const li = e.target.closest("li[data-id]"); if (!li || e.target.tagName === "A") return;
   const p = places.find((x) => x.id === li.dataset.id); if (!p) return;
   document.querySelectorAll("#list li.sel").forEach((x) => x.classList.remove("sel")); li.classList.add("sel");
