@@ -1,0 +1,28 @@
+# 매일 한국시간 오후 6시(UTC 09:00)에 쇼츠 1개 생성 + 업로드
+name: daily-short
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch: {}   # Actions 탭에서 수동 실행 버튼
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-cjk
+      - run: pip install pillow google-api-python-client google-auth
+      - name: make & upload
+        working-directory: youtube-auto
+        env:
+          TZ: Asia/Seoul
+          SITE_URL: ${{ vars.SITE_URL }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python daily_short.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: short, path: youtube-auto/out/ }
