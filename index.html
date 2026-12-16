@@ -48,7 +48,7 @@
   .wxchip b { margin-left:3px; }
   .wxchip.on { background:#fff; color:var(--main); }
   .wrap { max-width:1280px; margin:0 auto; padding:18px 20px; display:grid; grid-template-columns:400px 1fr; gap:18px; }
-  .panel { border:1px solid var(--line); border-radius:14px; background:#fff; display:flex; flex-direction:column; height:720px; }
+  .panel { border:1px solid var(--line); border-radius:14px; background:#fff; display:flex; flex-direction:column; min-height:720px; align-self:start; }
   .rhead { padding:16px 16px 10px; border-bottom:1px solid var(--line); }
   .rhead h2 { margin:0; font-size:22px; letter-spacing:-.5px; }
   .rhead .sub { font-size:13px; color:var(--muted); margin-top:2px; }
@@ -64,7 +64,11 @@
   .tools select, .tools input { padding:6px 8px; border:1px solid var(--line); border-radius:6px; font-size:13px; }
   .tools input { flex:1; min-width:120px; }
   .status { padding:6px 14px; font-size:12px; color:var(--muted); }
-  .list { list-style:none; margin:0; padding:0; overflow-y:auto; flex:1; }
+  .list { list-style:none; margin:0; padding:0; flex:1; }
+  .list li.extra { display:none; } .list.showall li.extra { display:flex; }
+  .list li.morewrap { display:block; padding:10px 14px; border:0; } .list li.morewrap:hover { background:none; }
+  .moreBtn { width:100%; border:1px solid #ffd8a8; background:#fff4e6; color:var(--main); font-weight:800; font-size:13.5px; border-radius:10px; padding:9px; cursor:pointer; font-family:inherit; }
+  .list.showall li.morewrap { display:none; }
   .list li { padding:11px 14px; border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:flex-start; }
   .list li[data-id] { cursor:pointer; }
   .list li:hover, .list li.sel { background:#fff4e6; }
@@ -83,7 +87,7 @@
   .acts .links { margin:0; } .acts .pbtn { margin-top:0; }
   .list li.gridwrap { display:block; padding:10px; border:0; } .list li.gridwrap:hover { background:none; }
   .rgrid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
-  .rcard { text-align:left; background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 11px; cursor:pointer; font-family:inherit; display:flex; flex-direction:column; gap:3px; min-width:0; transition:border-color .15s, box-shadow .15s; }
+  .rcard { text-align:left; background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 11px; cursor:pointer; font-family:inherit; display:flex; flex-direction:column; gap:3px; min-width:0; transition:border-color .15s, box-shadow .15s; }
   .rcard:hover { border-color:#ffc078; box-shadow:0 2px 8px rgba(232,89,12,.12); }
   .rcard .rank.rg { height:20px; min-width:0; align-self:flex-start; font-size:11.5px; padding:0 8px; border-radius:10px; }
   .rcard b { font-size:14px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -104,7 +108,7 @@
   .pmark { background:#1c7ed6; color:#fff; font-weight:900; font-size:11px; border-radius:4px; text-align:center; line-height:16px; border:1px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.4); }
   .pmark.free { background:#2f9e44; }
   .ad-slot { margin:8px 12px 12px; min-height:60px; border:1px dashed #ced4da; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#adb5bd; font-size:12px; }
-  .mapbox { border:1px solid var(--line); border-radius:14px; overflow:hidden; height:720px; display:grid; grid-template-columns:1fr 210px; }
+  .mapbox { border:1px solid var(--line); border-radius:14px; overflow:hidden; height:min(720px, calc(100vh - 24px)); display:grid; grid-template-columns:1fr 210px; position:sticky; top:12px; align-self:start; }
   .mapArea { position:relative; overflow:hidden; background:linear-gradient(180deg,#e7f5ff,#f8fbff); }
   .side { border-left:1px solid var(--line); background:#fff; padding:14px 12px; display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
   .sideT { font-size:14px; font-weight:800; }
@@ -148,7 +152,7 @@
   footer .in { max-width:1280px; margin:0 auto; }
   @media (max-width:900px) {
     .top { background:rgb(253,240,221); } .heroM { display:block; width:calc(100% + 40px); margin:0 -20px 10px; height:170px; object-fit:cover; object-position:70% 50%; } .hero { min-height:0; } .hero h1 { font-size:25px; }
-    .wrap { grid-template-columns:1fr; } .mapbox { order:-1; height:auto; grid-template-columns:1fr; } .mapArea { height:460px; } .side { border-left:0; border-top:1px solid var(--line); } .sposts { display:grid; grid-template-columns:1fr 1fr; } .panel { height:auto; max-height:none; }
+    .wrap { grid-template-columns:1fr; } .mapbox { order:-1; height:auto; grid-template-columns:1fr; position:static; } .mapArea { height:460px; } .side { border-left:0; border-top:1px solid var(--line); } .sposts { display:grid; grid-template-columns:1fr 1fr; } .panel { height:auto; max-height:none; }
     .nav .menu { display:none; }
   }
   .posts { max-width:1240px; margin:8px auto 28px; padding:0 20px; }
@@ -425,12 +429,16 @@ async function renderTop() {
   } else {
     topShown = TOP10.regions[cur]?.[topType] || [];
     $("status").textContent = `${where} TOP10 · ${who} 내비로 많이 찾은 순`;
-    html = (topShown.map((x, i) => topLi(x, i)).join("") || `<li class="empty">이 지역 순위 정보가 아직 없어요.</li>`) + SRC_LI;
+    html = (topShown.map((x, i) => topLi(x, i).replace("<li ", i >= 5 ? '<li class="extra" ' : "<li ")).join("") || `<li class="empty">이 지역 순위 정보가 아직 없어요.</li>`)
+      + (topShown.length > 5 ? `<li class="morewrap"><button type="button" class="moreBtn" data-more="1">6~${topShown.length}위 더 보기</button></li>` : "") + SRC_LI;
   }
   // 운영자가 picks.js에 직접 넣은 추천이 있으면 아래에 더함
   const picks = (window.MY_PICKS || []).map((p) => ({ ...p, r: regionOfPick(p) })).filter((p) => !cur || p.r === cur).sort((a, b) => (a.rank || 99) - (b.rank || 99)).slice(0, 10);
   if (picks.length) html += `<li style="background:#fff4e6;font-weight:800">운영자 추천</li>` + picks.map((p, i) => `<li><div class="rank">${i + 1}</div><div class="it"><div class="nm">${esc(p.name)}</div><div class="meta">${esc(p.category || "")}${p.address ? " · " + esc(p.address) : ""}</div>${p.comment ? `<div class="cmt">${esc(p.comment)}</div>` : ""}${links(p.name, p.address)}</div></li>`).join("");
+  $("list").classList.remove("showall");
   $("list").innerHTML = html;
+  const pt = $("list").closest(".panel").getBoundingClientRect().top;
+  if (pt < 0) window.scrollBy({ top: pt - 12, behavior: "smooth" });
 }
 
 // ===== 백년가게 =====
@@ -617,6 +625,7 @@ async function searchBounds(b, label) {
   } catch (err) { $("status").textContent = err.message; }
 }
 $("list").onclick = (e) => {
+  if (e.target.closest("[data-more]")) { $("list").classList.add("showall"); return; }
   const go = e.target.closest("[data-go]");
   if (go) { selectRegion(go.dataset.go); return; }
   const pb = e.target.closest(".pbtn");
