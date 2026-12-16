@@ -16,23 +16,25 @@
   body { margin:0; font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; color:var(--ink); background:#fff; }
   a { color:inherit; }
   button { cursor:pointer; font-family:inherit; }
-  .top { background:linear-gradient(135deg,#e8590c 0%,#ff922b 60%,#ffc078 100%); color:#fff; }
+  .top { position:relative; background:linear-gradient(90deg, rgb(253,240,221) 38%, rgba(253,240,221,0) 62%), url(img/hero.jpg) right center / auto 100% no-repeat, rgb(253,240,221); color:var(--ink); }
   .nav { max-width:1280px; margin:0 auto; display:flex; align-items:center; gap:16px; padding:12px 20px; }
-  .logo { font-size:22px; font-weight:800; letter-spacing:-.5px; text-decoration:none; }
+  .logo { font-size:22px; font-weight:800; letter-spacing:-.5px; text-decoration:none; color:var(--main); }
   .logo small { font-size:12px; font-weight:600; opacity:.85; margin-left:6px; }
   .nav .upd { margin-left:auto; font-size:12px; font-weight:600; opacity:.9; text-align:right; }
   .nav .menu a { text-decoration:none; font-size:14px; font-weight:700; padding:6px 12px; border-radius:16px; background:rgba(255,255,255,.18); }
   .nav .menu a:hover { background:rgba(255,255,255,.32); }
-  .hero { max-width:1280px; margin:0 auto; padding:8px 20px 18px; display:grid; grid-template-columns:1.3fr 1fr; gap:20px; align-items:center; }
-  .hero h1 { font-size:30px; margin:0 0 6px; letter-spacing:-1px; line-height:1.25; }
-  .hero p { margin:0 0 14px; opacity:.92; font-size:15px; }
-  .bigsearch { display:flex; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,.15); }
+  .hero { max-width:1280px; margin:0 auto; padding:14px 20px 30px; min-height:330px; display:block; }
+  .heroL { max-width:560px; }
+  .heroM { display:none; }
+  .hero h1 { font-size:34px; margin:6px 0 8px; letter-spacing:-1px; line-height:1.25; color:#2b2118; }
+  .hero p { margin:0 0 16px; color:#6b5a4a; font-size:15px; } .hero p b { color:var(--main); }
+  .bigsearch { display:flex; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 14px rgba(120,72,20,.12); border:1px solid #f0dcc4; }
   .bigsearch input { flex:1; border:0; padding:14px 16px; font-size:16px; outline:none; color:var(--ink); min-width:0; }
-  .bigsearch button { border:0; background:var(--ink); color:#fff; font-weight:800; padding:0 22px; font-size:15px; }
+  .bigsearch button { border:0; background:var(--main); color:#fff; font-weight:800; padding:0 22px; font-size:15px; }
   .tags { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; }
-  .tags button { border:1px solid rgba(255,255,255,.6); background:transparent; color:#fff; border-radius:14px; padding:4px 10px; font-size:12px; }
-  .tags button:hover { background:rgba(255,255,255,.2); }
-  .pickcard { background:#fff; color:var(--ink); border-radius:14px; padding:16px 18px; box-shadow:0 6px 20px rgba(0,0,0,.15); }
+  .tags button { border:1px solid #f0dcc4; background:rgba(255,255,255,.85); color:#7a4a1d; border-radius:14px; padding:4px 10px; font-size:12.5px; font-weight:600; }
+  .tags button:hover { background:#fff; border-color:var(--main); color:var(--main); }
+  .pickcard { margin-top:16px; background:rgba(255,255,255,.92); color:var(--ink); border-radius:14px; padding:14px 16px; box-shadow:0 4px 14px rgba(120,72,20,.10); border:1px solid #f3e3cf; }
   .pickcard .lbl { font-size:12px; font-weight:800; color:var(--main); }
   .pickcard .nm { font-size:20px; font-weight:800; margin:4px 0 2px; }
   .pickcard .ad { font-size:13px; color:var(--muted); }
@@ -127,7 +129,7 @@
   footer { border-top:1px solid var(--line); padding:16px 20px 30px; font-size:12px; color:var(--muted); line-height:1.8; }
   footer .in { max-width:1280px; margin:0 auto; }
   @media (max-width:900px) {
-    .hero { grid-template-columns:1fr; } .hero h1 { font-size:24px; }
+    .top { background:rgb(253,240,221); } .heroM { display:block; width:calc(100% + 40px); margin:0 -20px 10px; height:170px; object-fit:cover; object-position:70% 50%; } .hero { min-height:0; } .hero h1 { font-size:25px; }
     .wrap { grid-template-columns:1fr; } .mapbox { order:-1; height:auto; grid-template-columns:1fr; } .mapArea { height:460px; } .side { border-left:0; border-top:1px solid var(--line); } .sposts { display:grid; grid-template-columns:1fr 1fr; } .panel { height:auto; max-height:none; }
     .nav .menu { display:none; }
   }
@@ -135,7 +137,11 @@
   .postsHead { display:flex; justify-content:space-between; align-items:baseline; }
   .postsHead h2 { font-size:20px; margin:0 0 10px; } .postsHead a { color:var(--main); font-weight:700; text-decoration:none; font-size:14px; }
   .postsGrid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .postCard { display:block; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--ink); }
+  .postCard { display:block; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; text-decoration:none; color:var(--ink); transition:transform .15s, box-shadow .15s; }
+  .postCard img { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; background:#fdf0dd; }
+  .postCard b, .postCard span { margin-left:16px; margin-right:16px; }
+  .postCard b { margin-top:12px; } .postCard span { margin-bottom:14px; }
+  .postCard:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.08); }
   .postCard:hover { border-color:var(--main); }
   .postCard b { display:block; font-size:15.5px; line-height:1.45; margin-bottom:6px; }
   .postCard span { font-size:13px; color:#868e96; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
@@ -148,7 +154,8 @@
     <a class="logo" href="./">FoodSearch KR<small>전국 맛집 지도</small></a>
   </div>
   <div class="hero">
-    <div>
+    <img class="heroM" src="img/hero.jpg" alt="">
+    <div class="heroL">
       <h1>오늘 어디서 먹지?<br>지도에서 지역만 누르세요</h1>
       <p>지역별 인기 맛집 TOP10 · 정부 인증 백년가게 <b id="baekTotal">1,100여</b>곳 · 전국 주차장 <b>18,900여</b>곳 · 오늘 날씨까지 한 번에</p>
       <form class="bigsearch" id="searchForm">
@@ -156,8 +163,8 @@
         <button>검색</button>
       </form>
       <div class="tags" id="quick"></div>
+      <div class="pickcard" id="todayPick"><div class="lbl">오늘의 백년가게</div><div class="nm">불러오는 중...</div></div>
     </div>
-    <div class="pickcard" id="todayPick"><div class="lbl">오늘의 백년가게</div><div class="nm">불러오는 중...</div></div>
   </div>
 </div>
 
@@ -199,13 +206,13 @@
 
 <section class="posts">
   <div class="postsHead"><h2>맛집 글</h2><a href="posts/">전체 보기 →</a></div>
-  <div class="postsGrid"><a class="postCard" href="posts/ansan-bigeumdo-bangeo.html"><b>안산 본오동 비금도횟집, 겨울 방어회 직접 먹어 본 후기</b><span>안산 상록구 본오동 비금도횟집에서 제철 방어회를 먹어 봤습니다. 식감과 한 상 구성, 근처 공영주차장 정보까지 정리했습니다.</span></a><a class="postCard" href="posts/anyang-gunpo-review-1.html"><b>안양·군포 동네 맛집 3곳, 직접 먹어 본 후기: 닭매운탕·보쌈·해물찜</b><span>운영자가 자주 가는 안양·군포 동네 맛집 3곳 후기. 홍가네 영양센타 닭매운탕, 원더풀보쌈, 원조아구해물찜과 근처 공영주차장 정보.</span></a><a class="postCard" href="posts/gyeonggi-top10-2026-11.html"><b>경기 맛집 TOP10: 북한강 드라이브와 일산 칼국수 (2026년 11월)</b><span>경기 현지인·여행객이 내비로 많이 찾은 음식점 순위. 남양주·고양·용인이 강세, 여행객은 갈비와 국수.</span></a><a class="postCard" href="posts/gyeongnam-top10-2026-11.html"><b>경남 맛집 TOP10: 현지인은 김해, 여행객은 마산 바닷가와 진주 (2026년 11월)</b><span>경남 현지인·여행객이 내비로 많이 찾은 음식점 순위. 김해 생활권 맛집과 마산·양산 카페, 진주 냉면.</span></a><a class="postCard" href="posts/jeonnam-top10-2026-11.html"><b>전남 맛집 TOP10: 나주곰탕, 담양 갈비, 여수 게장 (2026년 11월)</b><span>전남 현지인·여행객이 내비로 많이 찾은 음식점 순위. 나주곰탕 두 곳이 양쪽 상위권, 여행객 순위의 절반은 담양.</span></a><a class="postCard" href="posts/daegu-top10-2026-11.html"><b>대구 맛집 TOP10: 현지인과 여행객 순위가 가장 다른 도시 (2026년 11월)</b><span>대구 현지인 순위는 수성구, 여행객 순위는 달성·군위·찜갈비 골목. 10곳 중 2곳만 겹치는 이유.</span></a></div>
+  <div class="postsGrid"><a class="postCard" href="posts/ansan-bigeumdo-bangeo.html"><img src="posts/img/bigeumdo-bangeo.jpg" alt="" loading="lazy"><b>안산 본오동 비금도횟집, 겨울 방어회 직접 먹어 본 후기</b><span>안산 상록구 본오동 비금도횟집에서 제철 방어회를 먹어 봤습니다. 식감과 한 상 구성, 근처 공영주차장 정보까지 정리했습니다.</span></a><a class="postCard" href="posts/anyang-gunpo-review-1.html"><img src="img/t-dakgalbi.jpg" alt="" loading="lazy"><b>안양·군포 동네 맛집 3곳, 직접 먹어 본 후기: 닭매운탕·보쌈·해물찜</b><span>운영자가 자주 가는 안양·군포 동네 맛집 3곳 후기. 홍가네 영양센타 닭매운탕, 원더풀보쌈, 원조아구해물찜과 근처 공영주차장 정보.</span></a><a class="postCard" href="posts/gyeonggi-top10-2026-11.html"><img src="img/t-banchan.jpg" alt="" loading="lazy"><b>경기 맛집 TOP10: 북한강 드라이브와 일산 칼국수 (2026년 11월)</b><span>경기 현지인·여행객이 내비로 많이 찾은 음식점 순위. 남양주·고양·용인이 강세, 여행객은 갈비와 국수.</span></a><a class="postCard" href="posts/gyeongnam-top10-2026-11.html"><img src="img/t-naengmyeon.jpg" alt="" loading="lazy"><b>경남 맛집 TOP10: 현지인은 김해, 여행객은 마산 바닷가와 진주 (2026년 11월)</b><span>경남 현지인·여행객이 내비로 많이 찾은 음식점 순위. 김해 생활권 맛집과 마산·양산 카페, 진주 냉면.</span></a><a class="postCard" href="posts/jeonnam-top10-2026-11.html"><img src="img/t-gukbap.jpg" alt="" loading="lazy"><b>전남 맛집 TOP10: 나주곰탕, 담양 갈비, 여수 게장 (2026년 11월)</b><span>전남 현지인·여행객이 내비로 많이 찾은 음식점 순위. 나주곰탕 두 곳이 양쪽 상위권, 여행객 순위의 절반은 담양.</span></a><a class="postCard" href="posts/daegu-top10-2026-11.html"><img src="img/t-banchan.jpg" alt="" loading="lazy"><b>대구 맛집 TOP10: 현지인과 여행객 순위가 가장 다른 도시 (2026년 11월)</b><span>대구 현지인 순위는 수성구, 여행객 순위는 달성·군위·찜갈비 골목. 10곳 중 2곳만 겹치는 이유.</span></a></div>
 </section>
 <footer><div class="in">
   <div>백년가게: 중소벤처기업부·소상공인시장진흥공단 지정 현황 (공공데이터포털, 2026-08-20 기준, 이용허락범위 제한 없음). 음식점 여부는 업체명·업종으로 분류해 일부 오차가 있을 수 있어요.</div>
   <div>주차장: 국토교통부·지방자치단체 전국주차장정보표준데이터 (공공데이터포털, 이용허락범위 제한 없음). 요금은 고시 기준이라 현장 요금과 다를 수 있고, 실시간 빈자리 정보는 아니에요.</div>
   <div>날씨: <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0) · 상세 지도·주변 음식점: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) · 행정구역 경계: Natural Earth</div>
-  <div>인기 맛집 TOP10: 한국관광공사 대한민국 구석구석 맛집차트 (티맵 내비게이션 음식점 검색 순위, 직전월 기준). 별점·맛 평가 순위가 아니며 차량 이동 기준이라 실제 방문자 수와 다를 수 있어요. 광고·협찬을 받지 않았어요. 영업시간·정보는 바뀔 수 있으니 방문 전 확인하세요. · <a href="posts/">맛집 글</a> · <a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></div>
+  <div>인기 맛집 TOP10: 한국관광공사 대한민국 구석구석 맛집차트 (티맵 내비게이션 음식점 검색 순위, 직전월 기준). 별점·맛 평가 순위가 아니며 차량 이동 기준이라 실제 방문자 수와 다를 수 있어요. 광고·협찬을 받지 않았어요. 영업시간·정보는 바뀔 수 있으니 방문 전 확인하세요. · 음식 일러스트는 AI로 그린 이미지예요 · <a href="posts/">맛집 글</a> · <a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></div>
 </div></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
