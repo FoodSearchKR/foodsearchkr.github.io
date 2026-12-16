@@ -31,6 +31,7 @@
   .bigsearch { display:flex; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 14px rgba(120,72,20,.12); border:1px solid #f0dcc4; }
   .bigsearch input { flex:1; border:0; padding:14px 16px; font-size:16px; outline:none; color:var(--ink); min-width:0; }
   .bigsearch button { border:0; background:var(--main); color:#fff; font-weight:800; padding:0 22px; font-size:15px; }
+  .toMap { display:inline-block; margin-top:12px; font-size:14px; font-weight:700; color:var(--main); text-decoration:none; } .toMap:hover { text-decoration:underline; }
   .tags { margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; }
   .tags button { border:1px solid #f0dcc4; background:rgba(255,255,255,.85); color:#7a4a1d; border-radius:14px; padding:4px 10px; font-size:12.5px; font-weight:600; }
   .tags button:hover { background:#fff; border-color:var(--main); color:var(--main); }
@@ -156,13 +157,14 @@
   <div class="hero">
     <img class="heroM" src="img/hero.jpg" alt="">
     <div class="heroL">
-      <h1>오늘 어디서 먹지?<br>지도에서 지역만 누르세요</h1>
+      <h1>오늘 어디서 먹지?<br>동네 이름으로 찾아보세요</h1>
       <p>지역별 인기 맛집 TOP10 · 정부 인증 백년가게 <b id="baekTotal">1,100여</b>곳 · 전국 주차장 <b>18,900여</b>곳 · 오늘 날씨까지 한 번에</p>
       <form class="bigsearch" id="searchForm">
         <input id="q" placeholder="지역·동네 검색 (예: 전주, 해운대, 성수동, 강남역)" autocomplete="off">
         <button>검색</button>
       </form>
       <div class="tags" id="quick"></div>
+      <a class="toMap" href="#map" onclick="event.preventDefault();scrollToMap();">또는 아래 지도에서 지역 고르기 ↓</a>
       <div class="pickcard" id="todayPick"><div class="lbl">오늘의 백년가게</div><div class="nm">불러오는 중...</div></div>
     </div>
   </div>
