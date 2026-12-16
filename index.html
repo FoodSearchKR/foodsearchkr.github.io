@@ -119,7 +119,6 @@
 <div class="top">
   <div class="nav">
     <a class="logo" href="./">FoodSearch KR<small>전국 맛집 지도</small></a>
-    <div class="upd" id="upd"></div>
   </div>
   <div class="hero">
     <div>
@@ -202,6 +201,7 @@ function wxCardHtml(w) {
 }
 
 let GEO = null, BAEK = [], WX = { regions: {} }, cur = null, tab = "top", sgg = "", kw = "";
+let TOP10 = null, topType = "local", topShown = [];
 
 Promise.all([
   fetch("data/geo.json").then((r) => r.json()),
@@ -211,7 +211,6 @@ Promise.all([
   GEO = g; BAEK = b; WX = w;
   $("baekTotal").textContent = BAEK.length.toLocaleString();
   drawKorea(); drawWxBar(); drawCards(); todayPick();
-  if (WX.updated) { const d = new Date(WX.updated); $("upd").textContent = `날씨 ${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} 업데이트 · 맛집 순위 매월 갱신`; }
   const q = new URLSearchParams(location.search).get("q");
   if (q) { $("q").value = q; doSearch(q); } else selectRegion(null);
 });
@@ -243,11 +242,12 @@ function drawWxBar() {
   }).join(""));
   $("wxbar").onclick = (e) => { const b = e.target.closest(".wxchip"); if (b) { selectRegion(b.dataset.r); scrollToMap(); } };
 }
-function drawCards() {
+async function drawCards() {
   const cnt = {}; BAEK.forEach((x) => (cnt[x.s] = (cnt[x.s] || 0) + 1));
+  if (!TOP10) TOP10 = await fetch("data/top10.json?t=" + Math.floor(Date.now() / 864e5)).then((r) => r.json()).catch(() => ({ regions: {} }));
   $("cards").innerHTML = Object.keys(FULL).map((k) => {
-    const w = WX.regions?.[k];
-    return `<button data-r="${k}"><div class="c1">${k}</div><div class="c2">백년가게 ${cnt[k] || 0}곳${w ? ` · ${WXI(w.sym)} ${w.t}°` : ""}</div></button>`;
+    const t = TOP10.regions?.[k]?.local?.[0];
+    return `<button data-r="${k}"><div class="c1">${k}</div>${t ? `<div class="c2">현지인 1위 <b style="color:var(--ink)">${esc(t.n)}</b></div>` : ""}<div class="c2">백년가게 ${cnt[k] || 0}곳</div></button>`;
   }).join("");
   $("cards").onclick = (e) => { const b = e.target.closest("button"); if (b) { selectRegion(b.dataset.r); scrollToMap(); } };
 }
@@ -301,7 +301,7 @@ function regionOfPick(p) {
   return best;
 }
 // 인기 TOP10: 한국관광공사 맛집차트(티맵 내비 음식점 검색 순위) - data/top10.json
-let TOP10 = null, topType = "local", topShown = [];
+topType = "local";
 function topLi(x, i, label) {
   return `<li data-tp="${i}"><div class="rank r${label ? 0 : i + 1}">${label ? "1" : i + 1}</div><div class="it">
     <div class="nm">${label ? `<span style="color:var(--main);font-size:12px">${label} 1위</span> ` : ""}${esc(x.n)}</div>
