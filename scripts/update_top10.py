@@ -66,6 +66,7 @@ def enrich(item, park):
                 item[dst] = v
     if item.get("lat") and item.get("lng") and park:
         best, bd = None, 1e18
+        free, fd = None, 1e18
         for p in park:
             try:
                 dd = hav(item["lat"], item["lng"], float(p[1]), float(p[2]))
@@ -73,8 +74,13 @@ def enrich(item, park):
                 continue
             if dd < bd:
                 best, bd = p, dd
+            if len(p) > 6 and p[6] == "무료" and dd < fd:
+                free, fd = p, dd
         if best is not None and bd <= 1000:
             item.update(pn=best[0], pd=round(bd), pf=best[6] or "", pt=best[3] or "")
+            # 가장 가까운 곳이 유료면, 1km 안의 가장 가까운 무료 주차장도 함께 표시
+            if item["pf"] != "무료" and free is not None and fd <= 1000:
+                item.update(fn=free[0], fd=round(fd))
     return item
 
 
