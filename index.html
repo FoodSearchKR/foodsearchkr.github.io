@@ -84,9 +84,16 @@
   .pmark { background:#1c7ed6; color:#fff; font-weight:900; font-size:11px; border-radius:4px; text-align:center; line-height:16px; border:1px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.4); }
   .pmark.free { background:#2f9e44; }
   .ad-slot { margin:8px 12px 12px; min-height:60px; border:1px dashed #ced4da; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#adb5bd; font-size:12px; }
-  .mapbox { border:1px solid var(--line); border-radius:14px; position:relative; overflow:hidden; background:linear-gradient(180deg,#e7f5ff,#f8fbff); height:720px; }
+  .mapbox { border:1px solid var(--line); border-radius:14px; overflow:hidden; height:720px; display:grid; grid-template-columns:1fr 172px; }
+  .mapArea { position:relative; overflow:hidden; background:linear-gradient(180deg,#e7f5ff,#f8fbff); }
+  .side { border-left:1px solid var(--line); background:#fff; padding:14px 12px; display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
+  .sideT { font-size:14px; font-weight:800; }
+  .rbtns { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .rbtns button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:9px 4px; font-weight:700; font-size:14px; color:var(--ink); }
+  .rbtns button:hover { border-color:var(--main); color:var(--main); }
+  .rbtns button.on { background:var(--main); border-color:var(--main); color:#fff; }
   .mapbox .hint { position:absolute; left:16px; top:14px; font-size:13px; font-weight:700; color:#1971c2; background:rgba(255,255,255,.85); padding:6px 10px; border-radius:8px; z-index:2; }
-  .mapbox .legend { position:absolute; right:14px; bottom:14px; font-size:11px; color:#495057; background:rgba(255,255,255,.9); padding:8px 10px; border-radius:8px; z-index:2; }
+  .mapbox .legend { margin-top:auto; font-size:11px; color:#495057; background:rgba(255,255,255,.9); padding:8px 10px; border-radius:8px; z-index:2; }
   .legend i { display:inline-block; width:14px; height:10px; margin:0 2px 0 6px; vertical-align:middle; border-radius:2px; }
   .mapbox .switch { position:absolute; right:14px; top:14px; z-index:500; display:flex; gap:4px; }
   .switch button { border:0; background:#fff; border-radius:8px; padding:7px 11px; font-size:13px; font-weight:700; box-shadow:0 2px 6px rgba(0,0,0,.15); }
@@ -110,7 +117,7 @@
   footer .in { max-width:1280px; margin:0 auto; }
   @media (max-width:900px) {
     .hero { grid-template-columns:1fr; } .hero h1 { font-size:24px; }
-    .wrap { grid-template-columns:1fr; } .mapbox { order:-1; height:480px; } .panel { height:auto; max-height:none; }
+    .wrap { grid-template-columns:1fr; } .mapbox { order:-1; height:auto; grid-template-columns:1fr; } .mapArea { height:460px; } .side { border-left:0; border-top:1px solid var(--line); } .rbtns { grid-template-columns:repeat(6,1fr); } .panel { height:auto; max-height:none; }
     .nav .menu { display:none; }
   }
 </style>
@@ -132,7 +139,6 @@
     </div>
     <div class="pickcard" id="todayPick"><div class="lbl">오늘의 백년가게</div><div class="nm">불러오는 중...</div></div>
   </div>
-  <div class="wxbar"><div class="in" id="wxbar"><span class="ttl">오늘 날씨</span></div></div>
 </div>
 
 <div class="wrap" id="map">
@@ -155,18 +161,19 @@
     <div class="ad-slot">광고 영역</div>
   </section>
   <section class="mapbox">
-    <div class="hint" id="hint">지역을 눌러보세요</div>
-    <div class="switch"><button id="btnKorea" class="on">전국 지도</button><button id="btnDetail">상세 지도</button></div>
-    <svg id="svgmap" preserveAspectRatio="xMidYMid meet"></svg>
-    <div id="leaf"></div>
-    <button id="areaBtn">이 지역 음식점 검색</button>
-    <div class="legend" id="legend"></div>
+    <div class="mapArea">
+      <div class="hint" id="hint">지역을 눌러보세요</div>
+      <div class="switch"><button id="btnKorea" class="on">전국 지도</button><button id="btnDetail">상세 지도</button></div>
+      <svg id="svgmap" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="leaf"></div>
+      <button id="areaBtn">이 지역 음식점 검색</button>
+    </div>
+    <aside class="side">
+      <div class="sideT">지역 바로가기</div>
+      <div class="rbtns" id="cards"></div>
+      <div class="legend" id="legend"></div>
+    </aside>
   </section>
-</div>
-
-<div class="section" id="regions">
-  <h3>지역 바로가기</h3>
-  <div class="cards" id="cards"></div>
 </div>
 
 <footer><div class="in">
@@ -210,7 +217,7 @@ Promise.all([
 ]).then(([g, b, w]) => {
   GEO = g; BAEK = b; WX = w;
   $("baekTotal").textContent = BAEK.length.toLocaleString();
-  drawKorea(); drawWxBar(); drawCards(); todayPick();
+  drawKorea(); drawCards(); todayPick();
   const q = new URLSearchParams(location.search).get("q");
   if (q) { $("q").value = q; doSearch(q); } else selectRegion(null);
 });
@@ -243,13 +250,12 @@ function drawWxBar() {
   $("wxbar").onclick = (e) => { const b = e.target.closest(".wxchip"); if (b) { selectRegion(b.dataset.r); scrollToMap(); } };
 }
 async function drawCards() {
-  const cnt = {}; BAEK.forEach((x) => (cnt[x.s] = (cnt[x.s] || 0) + 1));
   if (!TOP10) TOP10 = await fetch("data/top10.json?t=" + Math.floor(Date.now() / 864e5)).then((r) => r.json()).catch(() => ({ regions: {} }));
   $("cards").innerHTML = Object.keys(FULL).map((k) => {
     const t = TOP10.regions?.[k]?.local?.[0];
-    return `<button data-r="${k}"><div class="c1">${k}</div>${t ? `<div class="c2">현지인 1위 <b style="color:var(--ink)">${esc(t.n)}</b></div>` : ""}<div class="c2">백년가게 ${cnt[k] || 0}곳</div></button>`;
+    return `<button data-r="${k}" title="${FULL[k]}${t ? " · 현지인 1위 " + esc(t.n) : ""}">${k}</button>`;
   }).join("");
-  $("cards").onclick = (e) => { const b = e.target.closest("button"); if (b) { selectRegion(b.dataset.r); scrollToMap(); } };
+  $("cards").onclick = (e) => { const b = e.target.closest("button"); if (b) selectRegion(b.dataset.r); };
 }
 function todayPick() {
   if (!BAEK.length) return;
@@ -268,7 +274,7 @@ function scrollToMap() { $("map").scrollIntoView({ behavior: "smooth" }); }
 function selectRegion(k) {
   cur = k; sgg = ""; kw = "";
   document.querySelectorAll("#svgmap .rg").forEach((p) => p.classList.toggle("on", p.dataset.r === k));
-  document.querySelectorAll(".wxchip").forEach((b) => b.classList.toggle("on", b.dataset.r === k));
+  document.querySelectorAll("#cards button").forEach((b) => b.classList.toggle("on", b.dataset.r === k));
   showKorea();
   if (!k) {
     $("rTitle").textContent = "전국"; $("rSub").textContent = "지도에서 지역을 누르거나 검색해 보세요"; $("wxcard").style.display = "none"; $("hint").textContent = "지역을 눌러보세요";
