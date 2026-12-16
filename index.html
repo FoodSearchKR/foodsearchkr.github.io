@@ -630,6 +630,6 @@ $("searchForm").onsubmit = (e) => { e.preventDefault(); doSearch($("q").value); 
 $("quick").innerHTML = QUICK.map((n) => `<button type="button" data-n="${n}">#${n}</button>`).join("");
 $("quick").onclick = (e) => { const n = e.target.dataset.n; if (n) { $("q").value = n; doSearch(n); scrollToMap(); } };
 </script>
-<script src="/lang.js?v=3" defer></script>
+<script src="/lang.js?v=4" defer></script>
 </body>
 </html>

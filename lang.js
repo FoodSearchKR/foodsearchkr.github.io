@@ -31,6 +31,37 @@
     'en': 'This page is machine-translated from Korean by Google Translate. Names and addresses may appear as in the original.',
     'zh-CN': '本页面由 Google 翻译从韩语自动翻译。店名和地址可能以原文显示。'
   };
+
+  var PL = {
+    en: {s:{'서울':'Seoul','부산':'Busan','대구':'Daegu','인천':'Incheon','광주':'Gwangju','대전':'Daejeon','울산':'Ulsan','세종':'Sejong','경기':'Gyeonggi','강원':'Gangwon','충북':'Chungbuk','충남':'Chungnam','전북':'Jeonbuk','전남':'Jeonnam','경북':'Gyeongbuk','경남':'Gyeongnam','제주':'Jeju','전주':'Jeonju','강릉':'Gangneung','경주':'Gyeongju','여수':'Yeosu','성수동':'Seongsu-dong','해운대':'Haeundae'},
+      f:{'서울특별시':'Seoul','부산광역시':'Busan','대구광역시':'Daegu','인천광역시':'Incheon','광주광역시':'Gwangju','대전광역시':'Daejeon','울산광역시':'Ulsan','세종특별자치시':'Sejong City','경기도':'Gyeonggi-do','강원특별자치도':'Gangwon-do','충청북도':'Chungcheongbuk-do','충청남도':'Chungcheongnam-do','전북특별자치도':'Jeonbuk-do','전라남도':'Jeollanam-do','경상북도':'Gyeongsangbuk-do','경상남도':'Gyeongsangnam-do','제주특별자치도':'Jeju-do'},
+      tip:function(f,n){return f+' · '+n+' centennial shops';},
+      ph:'Search a region or neighborhood (e.g. Jeonju, Haeundae, Seongsu-dong, Gangnam Station)'},
+    'zh-CN': {s:{'서울':'首尔','부산':'釜山','대구':'大邱','인천':'仁川','광주':'光州','대전':'大田','울산':'蔚山','세종':'世宗','경기':'京畿','강원':'江原','충북':'忠北','충남':'忠南','전북':'全北','전남':'全南','경북':'庆北','경남':'庆南','제주':'济州','전주':'全州','강릉':'江陵','경주':'庆州','여수':'丽水','성수동':'圣水洞','해운대':'海云台'},
+      f:{'서울특별시':'首尔特别市','부산광역시':'釜山广域市','대구광역시':'大邱广域市','인천광역시':'仁川广域市','광주광역시':'光州广域市','대전광역시':'大田广域市','울산광역시':'蔚山广域市','세종특별자치시':'世宗特别自治市','경기도':'京畿道','강원특별자치도':'江原特别自治道','충청북도':'忠清北道','충청남도':'忠清南道','전북특별자치도':'全北特别自治道','전라남도':'全罗南道','경상북도':'庆尚北道','경상남도':'庆尚南道','제주특별자치도':'济州特别自治道'},
+      tip:function(f,n){return f+' · 百年老店 '+n+' 家';},
+      ph:'搜索地区或街区（例：全州、海云台、圣水洞、江南站）'}
+  };
+  function fixPlaces(){
+    var D = PL[CUR]; if (!D) return;
+    document.querySelectorAll('svg').forEach(function(svg){
+      var pins = svg.querySelectorAll('.pin'); if (!pins.length) return;
+      svg.classList.add('notranslate'); svg.setAttribute('translate','no');
+      pins.forEach(function(g){
+        var pn = g.querySelector('tspan.pn'); if (!pn || !D.s[pn.textContent]) return;
+        pn.textContent = D.s[pn.textContent];
+        var t = g.querySelector('text'), rc = g.querySelector('rect'), b = t.getBBox();
+        if (rc && b.width) { rc.setAttribute('x', b.x-9); rc.setAttribute('y', b.y-4); rc.setAttribute('width', b.width+18); rc.setAttribute('height', b.height+8); }
+      });
+      svg.querySelectorAll('path > title').forEach(function(ti){
+        var m = ti.textContent.match(/^(\S+) · 백년가게 (\d+)곳$/); if (m && D.f[m[1]]) ti.textContent = D.tip(D.f[m[1]], m[2]);
+      });
+    });
+    document.querySelectorAll('#quick button[data-n]').forEach(function(b){
+      var k = b.getAttribute('data-n'); if (D.s[k] && !b.classList.contains('notranslate')) { b.classList.add('notranslate'); b.setAttribute('translate','no'); b.textContent = '#'+D.s[k]; }
+    });
+    var q = document.getElementById('q'); if (q && q.placeholder && /[가-힣]/.test(q.placeholder)) q.placeholder = D.ph;
+  }
   function ui(){
     mark();
     var w = document.createElement('span'); w.className='fs-lang notranslate'; w.setAttribute('translate','no');
@@ -47,6 +78,8 @@
       var g=document.createElement('div'); g.id='google_translate_element'; g.style.display='none'; document.body.appendChild(g);
       window.googleTranslateElementInit=function(){ new google.translate.TranslateElement({pageLanguage:'ko',includedLanguages:'en,zh-CN,ko',autoDisplay:false},'google_translate_element'); };
       var s=document.createElement('script'); s.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit'; document.body.appendChild(s);
+      fixPlaces(); var pend=false;
+      new MutationObserver(function(){ if(pend) return; pend=true; requestAnimationFrame(function(){ pend=false; fixPlaces(); }); }).observe(document.body,{childList:true,subtree:true});
     }
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded', ui); else ui();
