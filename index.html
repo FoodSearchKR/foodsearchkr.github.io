@@ -159,6 +159,12 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style id="fs-font">body,button,input,select,textarea,.leaflet-container,svg text{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-0.01em}h1,h2,h3{letter-spacing:-0.03em}</style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#e8590c">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="FoodSearch KR">
+<meta name="mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div class="top">
@@ -659,6 +665,6 @@ $("searchForm").onsubmit = (e) => { e.preventDefault(); doSearch($("q").value); 
 $("quick").innerHTML = QUICK.map((n) => `<button type="button" data-n="${n}">#${n}</button>`).join("");
 $("quick").onclick = (e) => { const n = e.target.dataset.n; if (n) { $("q").value = n; doSearch(n); scrollToMap(); } };
 </script>
-<script src="/lang.js?v=6" defer></script>
+<script src="/lang.js?v=7" defer></script>
 </body>
 </html>

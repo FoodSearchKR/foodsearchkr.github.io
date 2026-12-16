@@ -3,10 +3,16 @@
   var m0 = document.cookie.match(/googtrans=\/ko\/([A-Za-z-]+)/);
   var CUR = m0 ? m0[1] : 'ko';
   if (CUR!=='en' && CUR!=='zh-CN') CUR='ko';
+  /* 앱(PWA) 설치 지원 */
+  if ('serviceWorker' in navigator) window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+  var INST = null, instBtn = null;
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); INST = e; if (instBtn) instBtn.style.display = ''; });
+  window.addEventListener('appinstalled', function(){ INST = null; if (instBtn) instBtn.style.display = 'none'; });
   var css = document.createElement('style');
   css.textContent = '.fs-lang{display:inline-flex;gap:2px;margin-left:14px;background:#fff;border-radius:999px;padding:3px;box-shadow:0 1px 4px rgba(0,0,0,.18);font-size:13px;line-height:1;vertical-align:middle;white-space:nowrap}'+
     '.fs-lang a{padding:5px 9px;border-radius:999px;color:#495057!important;font-weight:700!important;margin:0!important;cursor:pointer;text-decoration:none!important;font-size:13px!important}'+
     '.fs-lang a.on{background:#e8590c;color:#fff!important}'+
+    '.fs-inst{margin-left:8px;border:0;background:#e8590c;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.18);font-family:inherit;vertical-align:middle}'+
     '.fs-lang.float{position:fixed;top:10px;right:10px;z-index:9999;margin:0}'+
     '@media(max-width:560px){.fs-lang a{padding:5px 7px;font-size:12px!important}header nav a{margin-left:10px!important}}'+
     'iframe.skiptranslate,.VIpgJd-ZVi9od-ORHb-OEVmcd,#goog-gt-tt,.VIpgJd-yAWNEb-L7lbkb{display:none!important}body{top:0!important}'+
@@ -96,6 +102,12 @@
     var host = document.querySelector('header nav') || document.querySelector('.top .nav');
     if (host && host.matches('.nav')) w.style.marginLeft='auto';
     if (host) host.appendChild(w); else { w.className+=' float'; document.body.appendChild(w); }
+    if (host && !matchMedia('(display-mode: standalone)').matches) {
+      instBtn = document.createElement('button'); instBtn.type='button'; instBtn.className='fs-inst'; instBtn.textContent='앱 설치';
+      instBtn.style.display = INST ? '' : 'none';
+      instBtn.onclick = function(){ if (!INST) return; INST.prompt(); INST.userChoice.finally(function(){ INST = null; instBtn.style.display='none'; }); };
+      host.appendChild(instBtn);
+    }
     if (CUR!=='ko') {
       var note=document.createElement('div'); note.className='fs-tr-note notranslate'; note.setAttribute('translate','no');
       note.textContent=NOTE[CUR];
