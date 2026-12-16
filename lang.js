@@ -84,6 +84,7 @@
     document.querySelectorAll('#quick button[data-n]').forEach(function(b){
       var k = b.getAttribute('data-n'); if (D.s[k] && !b.classList.contains('notranslate')) { b.classList.add('notranslate'); b.setAttribute('translate','no'); b.textContent = '#'+D.s[k]; }
     });
+    document.querySelectorAll('.rank.rg[data-k]').forEach(function(b){ var k=b.getAttribute('data-k'); if (D.s[k] && b.textContent!==D.s[k]) { b.classList.add('notranslate'); b.setAttribute('translate','no'); b.textContent=D.s[k]; } });
     var q = document.getElementById('q'); if (q && q.placeholder && /[가-힣]/.test(q.placeholder)) q.placeholder = D.ph;
   }
   function ui(){
