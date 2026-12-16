@@ -42,17 +42,41 @@
       tip:function(f,n){return f+' · 百年老店 '+n+' 家';},
       ph:'搜索地区或街区（例：全州、海云台、圣水洞、江南站）'}
   };
+
+  function spread(svg){
+    var MOV=['세종','인천','부산','대전','울산','충북','광주','충남'];
+    var P=[].slice.call(svg.querySelectorAll('.pin')).map(function(g){ var rc=g.querySelector('rect'); return {g:g,k:g.getAttribute('data-r'),t:g.querySelector('text'),rc:rc,x:+rc.getAttribute('x'),y:+rc.getAttribute('y'),w:+rc.getAttribute('width'),h:+rc.getAttribute('height')}; });
+    function ov(a,b){ return a.x<b.x+b.w-0.5 && b.x<a.x+a.w-0.5 && a.y<b.y+b.h-0.5 && b.y<a.y+a.h-0.5; }
+    function free(m){ for (var i=0;i<P.length;i++){ if(P[i]!==m && ov(m,P[i])) return false; } return true; }
+    for (var pass=0; pass<4; pass++){
+      var moved=false;
+      for (var i=0;i<P.length;i++) for (var j=i+1;j<P.length;j++){
+        var a=P[i], b=P[j]; if(!ov(a,b)) continue;
+        var ia=MOV.indexOf(a.k), ib=MOV.indexOf(b.k);
+        var m = (ia<0 && ib<0) ? b : (ia<0 ? b : (ib<0 ? a : (ia<ib ? a : b))), o = m===a ? b : a;
+        var c=[[0,o.y+o.h+2-m.y],[0,o.y-m.h-2-m.y],[o.x+o.w+2-m.x,0],[o.x-m.w-2-m.x,0]].sort(function(p,q){return Math.abs(p[0])+Math.abs(p[1])-Math.abs(q[0])-Math.abs(q[1]);});
+        var pick=c[0];
+        for (var z=0; z<c.length; z++){ m.x+=c[z][0]; m.y+=c[z][1]; var ok=free(m); m.x-=c[z][0]; m.y-=c[z][1]; if(ok){ pick=c[z]; break; } }
+        m.x+=pick[0]; m.y+=pick[1];
+        m.t.setAttribute('x', +m.t.getAttribute('x')+pick[0]); m.t.setAttribute('y', +m.t.getAttribute('y')+pick[1]);
+        m.rc.setAttribute('x', m.x); m.rc.setAttribute('y', m.y); moved=true;
+      }
+      if(!moved) break;
+    }
+  }
   function fixPlaces(){
     var D = PL[CUR]; if (!D) return;
     document.querySelectorAll('svg').forEach(function(svg){
       var pins = svg.querySelectorAll('.pin'); if (!pins.length) return;
       svg.classList.add('notranslate'); svg.setAttribute('translate','no');
+      var ch=false;
       pins.forEach(function(g){
-        var pn = g.querySelector('tspan.pn'); if (!pn || !D.s[pn.textContent]) return;
+        var pn = g.querySelector('tspan.pn'); if (!pn || !D.s[pn.textContent]) return; ch=true;
         pn.textContent = D.s[pn.textContent];
         var t = g.querySelector('text'), rc = g.querySelector('rect'), b = t.getBBox();
         if (rc && b.width) { rc.setAttribute('x', b.x-9); rc.setAttribute('y', b.y-4); rc.setAttribute('width', b.width+18); rc.setAttribute('height', b.height+8); }
       });
+      if (ch) spread(svg);
       svg.querySelectorAll('path > title').forEach(function(ti){
         var m = ti.textContent.match(/^(\S+) · 백년가게 (\d+)곳$/); if (m && D.f[m[1]]) ti.textContent = D.tip(D.f[m[1]], m[2]);
       });
