@@ -73,6 +73,13 @@
   .rank.r1 { background:#ffd43b; } .rank.r2 { background:#dee2e6; } .rank.r3 { background:#ffc078; }
   .badge100 { flex:none; font-size:10px; font-weight:800; color:#fff; background:#862e9c; border-radius:6px; padding:3px 5px; margin-top:3px; }
   .it .nm { font-weight:800; font-size:15px; }
+  .facts { margin:6px 0 2px; padding:7px 9px; background:#fffaf3; border:1px solid #f3e3cf; border-radius:8px; font-size:12.5px; line-height:1.45; }
+  .facts > div { display:flex; gap:8px; }
+  .facts > div + div { margin-top:3px; }
+  .facts b { flex:none; width:58px; color:var(--main); font-weight:800; }
+  .facts span { color:#343a40; min-width:0; }
+  .facts em { font-style:normal; color:#868e96; }
+  .facts .more { display:inline-block; margin-top:4px; font-size:11.5px; color:#868e96; }
   .it .meta { font-size:12px; color:var(--muted); margin-top:2px; }
   .it .cmt { font-size:13px; margin-top:4px; }
   .it .links a { font-size:12px; margin-right:8px; color:#1c7ed6; text-decoration:none; }
@@ -365,11 +372,27 @@ function regionOfPick(p) {
 }
 // 인기 TOP10: 한국관광공사 맛집차트(티맵 내비 음식점 검색 순위) - data/top10.json
 topType = "local";
+function hoursShort(h) {
+  // 영업시간 원문에서 시간대만 짧게 뽑기 (준비시간·마지막 주문 등은 전체 보기에)
+  const parts = String(h || "").split(" / ").filter((p) => /\d{1,2}:\d{2}\s*~/.test(p) && !/준비|브레이크|마지막|라스트|주문/.test(p));
+  return (parts.length ? parts.slice(0, 2) : String(h || "").split(" / ").slice(0, 1)).join(" · ");
+}
+function facts(x) {
+  const r = [];
+  if (x.m || x.tm) r.push(`<div><b>대표 메뉴</b><span>${esc(x.m || "")}${x.m && x.tm ? " · " : ""}${x.tm ? `<em>${esc(x.tm)}</em>` : ""}</span></div>`);
+  if (x.h || x.off) r.push(`<div title="${esc([x.h, x.off ? "휴무: " + x.off : ""].filter(Boolean).join("\n"))}"><b>영업시간</b><span>${esc(hoursShort(x.h))}${x.off ? `${x.h ? " · " : ""}<em>휴무 ${esc(x.off)}</em>` : ""}</span></div>`);
+  const pk = [];
+  if (x.pk) pk.push("가게 주차 " + x.pk);
+  if (x.pn) pk.push(`근처 ${x.pt || ""} 주차장 ${x.pd}m${x.pf ? "(" + x.pf + ")" : ""}`);
+  if (pk.length) r.push(`<div><b>주차</b><span>${esc(pk.join(" · "))}</span></div>`);
+  return r.length ? `<div class="facts">${r.join("")}${x.u ? `<a class="more" href="${x.u}" target="_blank" rel="noopener">영업시간 전체 보기 (한국관광공사)</a>` : ""}</div>` : "";
+}
 function topLi(x, i, label) {
   return `<li data-tp="${i}">${label ? `<div class="rank rg" data-k="${label}">${label}</div>` : `<div class="rank r${i + 1}">${i + 1}</div>`}<div class="it">
     <div class="nm">${esc(x.n)}</div>
-    <div class="meta">${esc(x.c)}${x.a ? " · " + esc(x.a) : ""}</div>${links(x.n, x.a)}${x.lat ? `<button class="pbtn" data-tpk="${i}">🅿 주변 주차장</button>` : ""}</div></li>`;
+    <div class="meta">${esc(x.c)}${x.a ? " · " + esc(x.a) : ""}</div>${facts(x)}${links(x.n, x.a)}${x.lat ? `<button class="pbtn" data-tpk="${i}">🅿 주변 주차장</button>` : ""}</div></li>`;
 }
+
 async function renderTop() {
   if (!TOP10) TOP10 = await fetch("data/top10.json?t=" + Math.floor(Date.now() / 864e5)).then((r) => r.json()).catch(() => ({ regions: {} }));
   if (tab !== "top") return;
@@ -381,11 +404,11 @@ async function renderTop() {
   let html;
   if (!cur) {
     topShown = Object.keys(FULL).map((k) => ({ ...(TOP10.regions[k]?.[topType]?.[0] || {}), region: k })).filter((x) => x.n);
-    $("status").textContent = `지역별 인기 1위 · ${who} 내비로 가장 많이 찾은 음식점 (한국관광공사, 직전월 기준) · 지역을 누르면 TOP10`;
+    $("status").textContent = `지역별 인기 1위 · ${who} 내비로 가장 많이 찾은 음식점 (한국관광공사, 직전월 기준) · 지역을 누르면 TOP10 · 메뉴·영업시간·가게 주차: 한국관광공사, 근처 주차장: 공공데이터`;
     html = topShown.map((x, i) => topLi(x, i, x.region)).join("");
   } else {
     topShown = TOP10.regions[cur]?.[topType] || [];
-    $("status").textContent = `${where} 인기 맛집 TOP10 · ${who} 내비로 많이 찾은 순 (한국관광공사 맛집차트, 직전월 기준)`;
+    $("status").textContent = `${where} 인기 맛집 TOP10 · ${who} 내비로 많이 찾은 순 (한국관광공사 맛집차트, 직전월 기준) · 메뉴·영업시간·가게 주차: 한국관광공사, 근처 주차장: 공공데이터`;
     html = topShown.map((x, i) => topLi(x, i)).join("") || `<li class="empty">이 지역 순위 정보가 아직 없어요.</li>`;
   }
   // 운영자가 picks.js에 직접 넣은 추천이 있으면 아래에 더함
@@ -409,7 +432,7 @@ function drawBaekList(pool) {
   const shown = pool.filter((x) => (!sgg || x.g === sgg || x.g.startsWith(sgg + " ")) && (!kw || (x.n + x.k + x.a).includes(kw)));
   $("status").textContent = `${cur ? FULL[cur] : "전국"}${sgg ? " " + sgg : ""} 백년가게(음식점) ${shown.length}곳 · 30년 이상 운영, 중소벤처기업부 인증`;
   $("list").innerHTML = shown.slice(0, 400).map((x) => `<li><span class="badge100">백년</span><div class="it">
-    <div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.a)}${x.k ? " · " + esc(x.k) : ""}${x.t ? " · " + esc(x.t) : ""}</div>${links(x.n, x.g)}<button class="pbtn" data-bk="${BAEK.indexOf(x)}">🅿 주변 주차장</button></div></li>`).join("")
+    <div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.a)}${x.t ? " · " + esc(x.t) : ""}</div>${x.k ? `<div class="facts"><div><b>대표 메뉴</b><span>${esc(x.k)}</span></div></div>` : ""}${links(x.n, x.g)}<button class="pbtn" data-bk="${BAEK.indexOf(x)}">🅿 주변 주차장</button></div></li>`).join("")
     || `<li class="empty">조건에 맞는 백년가게가 없어요.</li>`;
 }
 
