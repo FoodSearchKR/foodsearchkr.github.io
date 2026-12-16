@@ -199,7 +199,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 const FULL = {"서울":"서울특별시","부산":"부산광역시","대구":"대구광역시","인천":"인천광역시","광주":"광주광역시","대전":"대전광역시","울산":"울산광역시","세종":"세종특별자치시","경기":"경기도","강원":"강원특별자치도","충북":"충청북도","충남":"충청남도","전북":"전북특별자치도","전남":"전라남도","경북":"경상북도","경남":"경상남도","제주":"제주특별자치도"};
 const CENTER = {"서울":[37.5665,126.978],"부산":[35.1796,129.0756],"대구":[35.8714,128.6014],"인천":[37.4563,126.7052],"광주":[35.1595,126.8526],"대전":[36.3504,127.3845],"울산":[35.5384,129.3114],"세종":[36.48,127.289],"경기":[37.2636,127.0286],"강원":[37.8813,127.7298],"충북":[36.6424,127.489],"충남":[36.6588,126.6728],"전북":[35.8242,127.148],"전남":[34.8161,126.4629],"경북":[36.576,128.5056],"경남":[35.2281,128.6811],"제주":[33.4996,126.5312]};
-const LBL_OFF = {"서울":[0,-6],"인천":[-34,12],"경기":[20,40],"세종":[-16,-12],"대전":[12,16],"충남":[-36,0],"충북":[12,0],"부산":[12,8],"울산":[14,-4],"경남":[-12,0]};
+const LBL_OFF = {"서울":[0,-6],"인천":[-40,26],"경기":[20,40],"세종":[-16,-12],"대전":[12,16],"충남":[-50,6],"충북":[26,0],"부산":[12,8],"울산":[14,-4],"경남":[-12,0]};
 const QUICK = ["서울","부산","제주","전주","강릉","경주","여수","대구","성수동","해운대"];
 const WXI = (s) => !s ? "" : /thunder/.test(s) ? "⛈️" : /snow/.test(s) ? "❄️" : /sleet/.test(s) ? "🌨️" : /rain/.test(s) ? "🌧️" : /fog/.test(s) ? "🌫️" : /partlycloudy/.test(s) ? "⛅" : /fair/.test(s) ? "🌤️" : /clearsky/.test(s) ? "☀️" : /cloudy/.test(s) ? "☁️" : "🌡️";
 const WXT = (s) => !s ? "" : /thunder/.test(s) ? "뇌우" : /heavysnow/.test(s) ? "많은 눈" : /snow/.test(s) ? "눈" : /sleet/.test(s) ? "진눈깨비" : /heavyrain/.test(s) ? "강한 비" : /lightrain/.test(s) ? "약한 비" : /rain/.test(s) ? "비" : /fog/.test(s) ? "안개" : /partlycloudy/.test(s) ? "구름 조금" : /fair/.test(s) ? "대체로 맑음" : /clearsky/.test(s) ? "맑음" : /cloudy/.test(s) ? "흐림" : "";
@@ -252,7 +252,7 @@ function drawKorea() {
   svg.querySelectorAll(".pin").forEach((g) => {
     const t = g.querySelector("text"), b = t.getBBox(), rc = g.querySelector("rect");
     const pw = b.width || 80, ph = b.height || 20, px = b.width ? b.x : (+t.getAttribute("x") - 40), py = b.height ? b.y : (+t.getAttribute("y") - 15);
-    rc.setAttribute("x", px - 10); rc.setAttribute("y", py - 4); rc.setAttribute("width", pw + 20); rc.setAttribute("height", ph + 8);
+    rc.setAttribute("x", px - 9); rc.setAttribute("y", py - 4); rc.setAttribute("width", pw + 18); rc.setAttribute("height", ph + 8);
   });
   svg.onclick = (e) => { const k = e.target.closest?.("[data-r]")?.dataset.r; if (k) selectRegion(k); };
   $("legend").innerHTML = `색이 진할수록 백년가게가 많은 지역<i style="background:${colorFor(1, max)}"></i>적음<i style="background:${colorFor(max, max)}"></i>많음`;
