@@ -300,7 +300,7 @@ function regionOfPick(p) {
   return best;
 }
 // 인기 TOP10: 한국관광공사 맛집차트(티맵 내비 음식점 검색 순위) - data/top10.json
-let TOP10 = null, topType = "visitor", topShown = [];
+let TOP10 = null, topType = "local", topShown = [];
 function topLi(x, i, label) {
   return `<li data-tp="${i}"><div class="rank r${label ? 0 : i + 1}">${label ? "1" : i + 1}</div><div class="it">
     <div class="nm">${label ? `<span style="color:var(--main);font-size:12px">${label} 1위</span> ` : ""}${esc(x.n)}</div>
@@ -311,7 +311,7 @@ async function renderTop() {
   if (tab !== "top") return;
   const where = cur ? FULL[cur] : "전국";
   $("tools").style.display = "flex";
-  $("tools").innerHTML = `<button class="chipb ${topType === "visitor" ? "on" : ""}" data-tt="visitor">여행객이 많이 찾는</button><button class="chipb ${topType === "local" ? "on" : ""}" data-tt="local">현지인이 많이 찾는</button>`;
+  $("tools").innerHTML = `<button class="chipb ${topType === "local" ? "on" : ""}" data-tt="local">현지인이 많이 찾는</button><button class="chipb ${topType === "visitor" ? "on" : ""}" data-tt="visitor">여행객이 많이 찾는</button>`;
   $("tools").onclick = (e) => { const t = e.target.dataset.tt; if (t) { topType = t; renderTop(); } };
   const who = topType === "visitor" ? "다른 지역에서 온 사람들이" : "현지인들이";
   let html;
