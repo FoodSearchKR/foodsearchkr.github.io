@@ -83,6 +83,7 @@
   .facts span { color:#343a40; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .facts em { font-style:normal; color:#868e96; }
   .facts .more { display:inline-block; margin-top:2px; font-size:11px; color:#adb5bd; }
+  .facts.slim { background:none; padding:2px 0 0; margin-top:2px; }
   .acts { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; margin-top:6px; }
   .acts .links { margin:0; } .acts .pbtn { margin-top:0; }
   .list li.gridwrap { display:block; padding:10px; border:0; } .list li.gridwrap:hover { background:none; }
@@ -457,7 +458,7 @@ function drawBaekList(pool) {
   const shown = pool.filter((x) => (!sgg || x.g === sgg || x.g.startsWith(sgg + " ")) && (!kw || (x.n + x.k + x.a).includes(kw)));
   $("status").textContent = `${cur ? FULL[cur] : "전국"}${sgg ? " " + sgg : ""} 백년가게(음식점) ${shown.length}곳 · 30년 이상 운영, 중소벤처기업부 인증`;
   $("list").innerHTML = shown.slice(0, 400).map((x) => `<li><span class="badge100">백년</span><div class="it">
-    <div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.a)}${x.t ? " · " + esc(x.t) : ""}</div>${x.k ? `<div class="facts"><div><b>대표 메뉴</b><span>${esc(x.k)}</span></div></div>` : ""}${links(x.n, x.g)}<button class="pbtn" data-bk="${BAEK.indexOf(x)}">🅿 주변 주차장</button></div></li>`).join("")
+    <div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.a)}${x.t ? " · " + esc(x.t) : ""}</div>${x.k ? `<div class="facts slim"><div><b>대표 메뉴</b><span>${esc(x.k)}</span></div></div>` : ""}<div class="acts">${links(x.n, x.g)}<button class="pbtn" data-bk="${BAEK.indexOf(x)}">🅿 주변 주차장</button></div></div></li>`).join("")
     || `<li class="empty">조건에 맞는 백년가게가 없어요.</li>`;
 }
 
