@@ -20,7 +20,7 @@
   .nav { max-width:1280px; margin:0 auto; display:flex; align-items:center; gap:16px; padding:12px 20px; }
   .logo { font-size:22px; font-weight:800; letter-spacing:-.5px; text-decoration:none; }
   .logo small { font-size:12px; font-weight:600; opacity:.85; margin-left:6px; }
-  .nav .menu { margin-left:auto; display:flex; gap:6px; }
+  .nav .upd { margin-left:auto; font-size:12px; font-weight:600; opacity:.9; text-align:right; }
   .nav .menu a { text-decoration:none; font-size:14px; font-weight:700; padding:6px 12px; border-radius:16px; background:rgba(255,255,255,.18); }
   .nav .menu a:hover { background:rgba(255,255,255,.32); }
   .hero { max-width:1280px; margin:0 auto; padding:8px 20px 18px; display:grid; grid-template-columns:1.3fr 1fr; gap:20px; align-items:center; }
@@ -119,7 +119,7 @@
 <div class="top">
   <div class="nav">
     <a class="logo" href="./">FoodSearch KR<small>전국 맛집 지도</small></a>
-    <div class="menu"><a href="#map">맛집 지도</a><a href="#" data-tab="top">지역 TOP10</a><a href="#" data-tab="baek">백년가게</a><a href="#" data-tab="park">주차장</a><a href="#regions">지역 바로가기</a></div>
+    <div class="upd" id="upd"></div>
   </div>
   <div class="hero">
     <div>
@@ -211,6 +211,7 @@ Promise.all([
   GEO = g; BAEK = b; WX = w;
   $("baekTotal").textContent = BAEK.length.toLocaleString();
   drawKorea(); drawWxBar(); drawCards(); todayPick();
+  if (WX.updated) { const d = new Date(WX.updated); $("upd").textContent = `날씨 ${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} 업데이트 · 맛집 순위 매월 갱신`; }
   const q = new URLSearchParams(location.search).get("q");
   if (q) { $("q").value = q; doSearch(q); } else selectRegion(null);
 });
