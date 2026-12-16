@@ -84,14 +84,16 @@
   .pmark { background:#1c7ed6; color:#fff; font-weight:900; font-size:11px; border-radius:4px; text-align:center; line-height:16px; border:1px solid #fff; box-shadow:0 1px 3px rgba(0,0,0,.4); }
   .pmark.free { background:#2f9e44; }
   .ad-slot { margin:8px 12px 12px; min-height:60px; border:1px dashed #ced4da; border-radius:8px; display:flex; align-items:center; justify-content:center; color:#adb5bd; font-size:12px; }
-  .mapbox { border:1px solid var(--line); border-radius:14px; overflow:hidden; height:720px; display:grid; grid-template-columns:1fr 172px; }
+  .mapbox { border:1px solid var(--line); border-radius:14px; overflow:hidden; height:720px; display:grid; grid-template-columns:1fr 210px; }
   .mapArea { position:relative; overflow:hidden; background:linear-gradient(180deg,#e7f5ff,#f8fbff); }
   .side { border-left:1px solid var(--line); background:#fff; padding:14px 12px; display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
   .sideT { font-size:14px; font-weight:800; }
-  .rbtns { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-  .rbtns button { border:1px solid var(--line); background:#fff; border-radius:8px; padding:9px 4px; font-weight:700; font-size:14px; color:var(--ink); }
-  .rbtns button:hover { border-color:var(--main); color:var(--main); }
-  .rbtns button.on { background:var(--main); border-color:var(--main); color:#fff; }
+  .sposts { display:flex; flex-direction:column; gap:8px; }
+  .sp { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:9px 10px; background:#fff; }
+  .sp:hover { border-color:var(--main); background:#fff9f3; }
+  .sp i { display:inline-block; font-style:normal; font-size:11px; font-weight:800; color:var(--main); background:#fff4e6; border-radius:6px; padding:1px 6px; margin-bottom:4px; }
+  .sp b { display:block; font-size:13.5px; line-height:1.4; }
+  .sall { font-size:13px; font-weight:700; color:var(--main); text-decoration:none; }
   .mapbox .hint { position:absolute; left:16px; top:14px; font-size:13px; font-weight:700; color:#1971c2; background:rgba(255,255,255,.85); padding:6px 10px; border-radius:8px; z-index:2; }
   .mapbox .legend { margin-top:auto; font-size:11px; color:#495057; background:rgba(255,255,255,.9); padding:8px 10px; border-radius:8px; z-index:2; }
   .legend i { display:inline-block; width:14px; height:10px; margin:0 2px 0 6px; vertical-align:middle; border-radius:2px; }
@@ -126,7 +128,7 @@
   footer .in { max-width:1280px; margin:0 auto; }
   @media (max-width:900px) {
     .hero { grid-template-columns:1fr; } .hero h1 { font-size:24px; }
-    .wrap { grid-template-columns:1fr; } .mapbox { order:-1; height:auto; grid-template-columns:1fr; } .mapArea { height:460px; } .side { border-left:0; border-top:1px solid var(--line); } .rbtns { grid-template-columns:repeat(6,1fr); } .panel { height:auto; max-height:none; }
+    .wrap { grid-template-columns:1fr; } .mapbox { order:-1; height:auto; grid-template-columns:1fr; } .mapArea { height:460px; } .side { border-left:0; border-top:1px solid var(--line); } .sposts { display:grid; grid-template-columns:1fr 1fr; } .panel { height:auto; max-height:none; }
     .nav .menu { display:none; }
   }
   .posts { max-width:1240px; margin:8px auto 28px; padding:0 20px; }
@@ -187,8 +189,9 @@
       <button id="areaBtn">이 지역 음식점 검색</button>
     </div>
     <aside class="side">
-      <div class="sideT">지역 바로가기</div>
-      <div class="rbtns" id="cards"></div>
+      <div class="sideT" id="sideT">맛집 글</div>
+      <div class="sposts" id="sposts"></div>
+      <a class="sall" href="posts/">글 전체 보기 →</a>
       <div class="legend" id="legend"></div>
     </aside>
   </section>
@@ -270,13 +273,26 @@ function drawKorea() {
   svg.onclick = (e) => { const k = e.target.closest?.("[data-r]")?.dataset.r; if (k) selectRegion(k); };
   $("legend").innerHTML = `색이 진할수록 백년가게가 많은 지역<i style="background:${colorFor(1, max)}"></i>적음<i style="background:${colorFor(max, max)}"></i>많음`;
 }
-async function drawCards() {
-  if (!TOP10) TOP10 = await fetch("data/top10.json?t=" + Math.floor(Date.now() / 864e5)).then((r) => r.json()).catch(() => ({ regions: {} }));
-  $("cards").innerHTML = Object.keys(FULL).map((k) => {
-    const t = TOP10.regions?.[k]?.local?.[0];
-    return `<button data-r="${k}" title="${FULL[k]}${t ? " · 현지인 1위 " + esc(t.n) : ""}">${k}</button>`;
-  }).join("");
-  $("cards").onclick = (e) => { const b = e.target.closest("button"); if (b) selectRegion(b.dataset.r); };
+const POSTS = [
+  { s: "daegu-top10-2026-11", r: "대구", t: "대구 TOP10, 현지인과 여행객이 가장 다른 도시", c: "지역 순위" },
+  { s: "jeonbuk-top10-2026-11", r: "전북", t: "전북 TOP10, 군산 빵·짬뽕과 전주 콩나물국밥", c: "지역 순위" },
+  { s: "gyeongbuk-top10-2026-11", r: "경북", t: "경북 TOP10, 여행객은 경주로", c: "지역 순위" },
+  { s: "jeju-top10-2026-11", r: "제주", t: "제주 TOP10, 현지인과 여행객 8곳이 겹친다", c: "지역 순위" },
+  { s: "busan-top10-2026-11", r: "부산", t: "부산 TOP10, 돼지국밥은 모두가 찾는다", c: "지역 순위" },
+  { s: "gangwon-top10-2026-11", r: "강원", t: "강원 TOP10, 순두부·닭갈비·커피", c: "지역 순위" },
+  { s: "seoul-top10-2026-11", r: "서울", t: "서울 TOP10, 현지인은 갈비 여행객은 노포", c: "지역 순위" },
+  { s: "winter-gukbap-baek100", t: "추운 날 국밥·곰탕 백년가게 64곳", c: "백년가게" },
+  { s: "naengmyeon-makguksu-baek100", r: "강원", t: "냉면·막국수·밀면 백년가게 57곳", c: "백년가게" },
+  { s: "baek100-guide", t: "백년가게란? 전국 1,136곳 현황", c: "백년가게" },
+  { s: "parking-near-restaurants", t: "맛집 갈 때 주차 걱정 줄이는 법", c: "이용 팁" },
+];
+function drawCards() { drawSidePosts(""); }
+function drawSidePosts(k) {
+  const mine = k ? POSTS.filter((p) => p.r === k) : [];
+  const rest = POSTS.filter((p) => !mine.includes(p) && (k ? !p.c.includes("지역") : true));
+  const list = [...mine, ...rest].slice(0, k ? 4 : 5);
+  $("sideT").textContent = k && mine.length ? `${k} 맛집 글` : "맛집 글";
+  $("sposts").innerHTML = list.map((p) => `<a class="sp" href="posts/${p.s}.html"><i>${p.r === k && k ? k : p.c}</i><b>${esc(p.t)}</b></a>`).join("");
 }
 function todayPick() {
   if (!BAEK.length) return;
@@ -295,7 +311,7 @@ function scrollToMap() { $("map").scrollIntoView({ behavior: "smooth" }); }
 function selectRegion(k) {
   cur = k; sgg = ""; kw = "";
   document.querySelectorAll("#svgmap .rg, #svgmap .pin").forEach((p) => p.classList.toggle("on", p.dataset.r === k));
-  document.querySelectorAll("#cards button").forEach((b) => b.classList.toggle("on", b.dataset.r === k));
+  drawSidePosts(k || "");
   showKorea();
   if (!k) {
     $("rTitle").textContent = "전국"; $("rSub").textContent = "지도에서 지역을 누르거나 검색해 보세요"; $("wxcard").style.display = "none"; $("hint").textContent = "지역을 눌러보세요";
