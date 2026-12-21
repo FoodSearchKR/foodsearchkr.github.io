@@ -3,21 +3,21 @@
   var m0 = document.cookie.match(/googtrans=\/ko\/([A-Za-z-]+)/);
   var CUR = m0 ? m0[1] : 'ko';
   if (['en','zh-CN','ja'].indexOf(CUR)<0) CUR='ko';
-  /* 사람이 쓴 영어 페이지(/en/)와 한국어 페이지 연결 (hreflang) */
+  /* 사람이 쓴 영어(/en/)·일본어(/ja/)·중국어(/zh/) 페이지와 한국어 페이지 연결 (hreflang) */
   var ALT = {}; [].forEach.call(document.querySelectorAll('link[rel="alternate"][hreflang]'), function(l){ ALT[l.getAttribute('hreflang')] = l.getAttribute('href'); });
-  var NATIVE_EN = document.documentElement.lang === 'en';
+  var HTML_L = document.documentElement.lang; var NATIVE = ['en','ja','zh-CN'].indexOf(HTML_L)>=0 ? HTML_L : null; var NATIVE_EN = NATIVE === 'en';
   var POSTPAGE = /^\/posts\//.test(location.pathname); /* 홈(지도)은 영어도 구글 번역으로 보여 줌 */
   function ckSet(l){ var h=location.hostname, x=';path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
     document.cookie='googtrans='+x; document.cookie='googtrans='+x+';domain='+h; document.cookie='googtrans='+x+';domain=.'+h;
     if (l && l!=='ko') document.cookie='googtrans=/ko/'+l+';path=/'; }
   var HL0 = (location.search.match(/[?&]hl=(en|zh-CN|ja|ko)(?=&|$)/)||[])[1];
-  if (NATIVE_EN) {
-    if (HL0 && HL0!=='en' && ALT.ko) { ckSet(HL0); location.replace(ALT.ko); return; }
-    CUR = 'en';
-  } else if (POSTPAGE && ALT.en && ((HL0 ? HL0 : CUR) === 'en')) { ckSet('en'); location.replace(ALT.en); return; }
+  if (NATIVE) {
+    if (HL0 && HL0!==NATIVE && (ALT[HL0] || ALT.ko)) { ckSet(HL0==='ko'?'':HL0); location.replace(ALT[HL0] || ALT.ko); return; }
+    CUR = NATIVE;
+  } else if (POSTPAGE) { var TG = HL0 ? HL0 : CUR; if (TG!=='ko' && ALT[TG]) { ckSet(TG); location.replace(ALT[TG]); return; } }
   /* 공유용 언어 링크: ?hl=en / ?hl=zh-CN / ?hl=ja / ?hl=ko */
   var HL = (location.search.match(/[?&]hl=(en|zh-CN|ja|ko)(?=&|$)/)||[])[1];
-  if (!NATIVE_EN && HL && HL!==CUR) {
+  if (!NATIVE && HL && HL!==CUR) {
     var hh=location.hostname, xx=';path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT';
     document.cookie='googtrans='+xx; document.cookie='googtrans='+xx+';domain='+hh; document.cookie='googtrans='+xx+';domain=.'+hh;
     if (HL!=='ko') document.cookie='googtrans=/ko/'+HL+';path=/';
@@ -44,8 +44,8 @@
     document.cookie='googtrans='+x; document.cookie='googtrans='+x+';domain='+h; document.cookie='googtrans='+x+';domain=.'+h; }
   function setLang(l){
     if (l===CUR) return;
-    if (NATIVE_EN) { ckSet(l==='ko'?'':l); location.href = ALT.ko || '/'; return; }
-    if (l==='en' && ALT.en && POSTPAGE) { ckSet('en'); location.href = ALT.en; return; }
+    if (NATIVE) { ckSet(l==='ko'?'':l); location.href = ALT[l] || ALT.ko || '/'; return; }
+    if (l!=='ko' && ALT[l] && POSTPAGE) { ckSet(l); location.href = ALT[l]; return; }
     clearCk();
     if (l!=='ko') document.cookie='googtrans=/ko/'+l+';path=/';
     location.reload();
@@ -141,12 +141,12 @@
     if (host && host.matches('.nav')) w.style.marginLeft='auto';
     if (host) host.appendChild(w); else { w.className+=' float'; document.body.appendChild(w); }
     if (host && !matchMedia('(display-mode: standalone)').matches) {
-      instBtn = document.createElement('button'); instBtn.type='button'; instBtn.className='fs-inst'; instBtn.textContent = NATIVE_EN ? 'Install app' : '앱 설치';
+      instBtn = document.createElement('button'); instBtn.type='button'; instBtn.className='fs-inst'; instBtn.textContent = ({en:'Install app', ja:'アプリ追加', 'zh-CN':'安装应用'})[NATIVE] || '앱 설치';
       instBtn.style.display = INST ? '' : 'none';
       instBtn.onclick = function(){ if (!INST) return; INST.prompt(); INST.userChoice.finally(function(){ INST = null; instBtn.style.display='none'; }); };
       host.appendChild(instBtn);
     }
-    if (CUR!=='ko' && !NATIVE_EN) {
+    if (CUR!=='ko' && !NATIVE) {
       var note=document.createElement('div'); note.className='fs-tr-note notranslate'; note.setAttribute('translate','no');
       note.textContent=NOTE[CUR];
       var m=document.querySelector('main, .wrap'); if(m && m.parentNode) m.parentNode.insertBefore(note,m);
