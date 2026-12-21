@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://foodsearchkr.github.io/sitemap.xml
+Sitemap: https://foodsearchkr.com/sitemap.xml
