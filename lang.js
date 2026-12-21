@@ -141,7 +141,7 @@
     if (host && host.matches('.nav')) w.style.marginLeft='auto';
     if (host) host.appendChild(w); else { w.className+=' float'; document.body.appendChild(w); }
     if (host && !matchMedia('(display-mode: standalone)').matches) {
-      instBtn = document.createElement('button'); instBtn.type='button'; instBtn.className='fs-inst'; instBtn.textContent='앱 설치';
+      instBtn = document.createElement('button'); instBtn.type='button'; instBtn.className='fs-inst'; instBtn.textContent = NATIVE_EN ? 'Install app' : '앱 설치';
       instBtn.style.display = INST ? '' : 'none';
       instBtn.onclick = function(){ if (!INST) return; INST.prompt(); INST.userChoice.finally(function(){ INST = null; instBtn.style.display='none'; }); };
       host.appendChild(instBtn);
