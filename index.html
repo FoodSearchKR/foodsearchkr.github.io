@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FoodSearch KR | 전국 맛집 지도 · 지역별 TOP10 · 백년가게 · 오늘 날씨</title>
 <meta name="description" content="우리나라 지도에서 지역을 누르면 그 지역 맛집 TOP10, 정부 인증 백년가게 목록, 오늘 날씨를 한 번에. 동네 이름으로 검색하면 주변 음식점도 바로 찾을 수 있어요.">
+<link rel="canonical" href="https://foodsearchkr.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FoodSearch KR">
+<meta property="og:title" content="FoodSearch KR | 전국 맛집 지도 · 지역별 TOP10 · 백년가게">
+<meta property="og:description" content="우리나라 지도에서 지역을 누르면 그 지역 맛집 TOP10, 정부 인증 백년가게 목록, 오늘 날씨를 한 번에. 동네 이름으로 검색하면 주변 음식점도 바로 찾을 수 있어요.">
+<meta property="og:url" content="https://foodsearchkr.com/">
+<meta property="og:image" content="https://foodsearchkr.com/img/hero.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FoodSearch KR","alternateName":"푸드서치","url":"https://foodsearchkr.com/","inLanguage":"ko-KR","description":"우리나라 지도에서 지역을 누르면 그 지역 맛집 TOP10, 정부 인증 백년가게 목록, 오늘 날씨를 한 번에. 동네 이름으로 검색하면 주변 음식점도 바로 찾을 수 있어요.","potentialAction":{"@type":"SearchAction","target":"https://foodsearchkr.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!--
   [수익화] Google AdSense 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 ID로 바꾸세요.
@@ -208,6 +218,9 @@
 #todayPick{order:3;margin-top:0;padding:10px 12px}
 #todayPick .nm{font-size:17px}
 .side{order:4;border:1px solid var(--line);border-radius:14px}
+.mapbox .legend,.list li.srcli{font-size:12px}
+.hero .tags button{min-height:34px;padding:6px 12px}
+.fs-lang a{min-height:28px;display:inline-flex;align-items:center}
 }
 </style>
 </head>
@@ -222,7 +235,7 @@
       <h1>오늘 어디서 먹지?<br>동네 이름으로 찾아보세요</h1>
       <p>지역별 인기 맛집 TOP10 · 정부 인증 백년가게 <b id="baekTotal">1,100여</b>곳 · 가게마다 <b>가장 가까운 주차장</b>과 요금까지 한 번에</p>
       <form class="bigsearch" id="searchForm">
-        <input id="q" placeholder="지역·동네 검색 (예: 전주, 해운대, 성수동, 강남역)" autocomplete="off">
+        <input id="q" aria-label="지역·동네 검색" placeholder="지역·동네 검색 (예: 전주, 해운대, 성수동, 강남역)" autocomplete="off">
         <button>검색</button>
       </form>
       <div class="tags" id="quick"></div>
@@ -255,7 +268,7 @@
     <div class="mapArea">
       <div class="hint" id="hint">지역을 눌러보세요</div>
       <div class="switch"><button id="btnKorea" class="on">전국 지도</button><button id="btnDetail">상세 지도</button></div>
-      <svg id="svgmap" preserveAspectRatio="xMidYMid meet"></svg>
+      <svg id="svgmap" role="group" aria-label="전국 지도. 지역을 누르면 그 지역 맛집 목록이 나옵니다" preserveAspectRatio="xMidYMid meet"></svg>
       <div id="leaf"></div>
       <button id="areaBtn">이 지역 음식점 검색</button>
     </div>
