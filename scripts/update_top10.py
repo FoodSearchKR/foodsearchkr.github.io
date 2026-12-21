@@ -12,7 +12,7 @@ SH = {"서울특별시": "서울", "부산광역시": "부산", "대구광역시
 def call(**data):
     req = urllib.request.Request(URL, data=urllib.parse.urlencode(data).encode(), headers={
         "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "X-Requested-With": "XMLHttpRequest",
-        "User-Agent": "foodsearchkr.github.io monthly update"})
+        "User-Agent": "foodsearchkr.com monthly update"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
