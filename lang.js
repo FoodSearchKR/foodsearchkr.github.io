@@ -134,7 +134,7 @@
     mark();
     var w = document.createElement('span'); w.className='fs-lang notranslate'; w.setAttribute('translate','no');
     w.setAttribute('role','group'); w.setAttribute('aria-label','Language / 언어');
-    w.innerHTML='<a href="?hl=ko" data-l="ko" lang="ko" aria-label="한국어"><span class="f">한국어</span><span class="s">KO</span></a><a href="?hl=en" data-l="en" lang="en" aria-label="English"><span class="f">English</span><span class="s">EN</span></a><a href="?hl=zh-CN" data-l="zh-CN" lang="zh-CN" aria-label="中文"><span class="f">中文</span><span class="s">中文</span></a><a href="?hl=ja" data-l="ja" lang="ja" aria-label="日本語"><span class="f">日本語</span><span class="s">日本</span></a>';
+    w.innerHTML='<a href="?hl=ko" data-l="ko" lang="ko" aria-label="한국어" title="한국어">KO</a><a href="?hl=en" data-l="en" lang="en" aria-label="English" title="English">EN</a><a href="?hl=zh-CN" data-l="zh-CN" lang="zh-CN" aria-label="中文" title="中文">ZH</a><a href="?hl=ja" data-l="ja" lang="ja" aria-label="日本語" title="日本語">JA</a>';
     var on=w.querySelector('[data-l="'+CUR+'"]'); on.className='on'; on.setAttribute('aria-current','true');
     w.addEventListener('click', function(e){ var t=e.target.closest('a'); if(t) { e.preventDefault(); setLang(t.getAttribute('data-l')); } });
     var host = document.querySelector('header nav') || document.querySelector('.top .nav');
