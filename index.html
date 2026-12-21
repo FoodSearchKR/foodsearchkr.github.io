@@ -185,6 +185,31 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="FoodSearch KR">
 <meta name="mobile-web-app-capable" content="yes">
+<style id="fs-mobile">
+/* 모바일: 지도와 전국 맛집 현황을 위로 */
+@media (max-width:900px){
+.nav{gap:8px;padding:10px 14px}
+.nav .logo{white-space:nowrap;min-width:0;flex:0 1 auto;overflow:hidden}
+.nav .logo small{display:none}
+.nav .logo .notranslate{font-size:17px}
+.fs-lang a{font-size:12px!important;padding:3px 7px!important}
+.fs-inst{white-space:nowrap;flex:0 0 auto;font-size:12.5px!important;padding:6px 10px!important}
+.heroM{display:none}
+.hero{padding:8px 16px 14px}
+.hero h1{font-size:22px;margin:2px 0 6px;line-height:1.3}
+.hero p{font-size:13.5px;margin:0 0 10px}
+.hero .tags{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+.hero .tags::-webkit-scrollbar{display:none}
+.hero .tags>*{flex:0 0 auto}
+.wrap{padding:10px 12px;gap:12px}
+.mapbox{display:contents}
+.mapArea{order:1;height:420px;border:1px solid var(--line);border-radius:14px}
+.panel{order:2;min-height:0}
+#todayPick{order:3;margin-top:0;padding:10px 12px}
+#todayPick .nm{font-size:17px}
+.side{order:4;border:1px solid var(--line);border-radius:14px}
+}
+</style>
 </head>
 <body>
 <div class="top">
@@ -726,6 +751,7 @@ $("quick").onclick = (e) => { const n = e.target.dataset.n; if (n) { $("q").valu
   new MutationObserver(apply).observe(L, { childList: true });
 })();
 </script>
+<script id="fs-mobile-js">(function(){var mq=window.matchMedia('(max-width:900px)');function mv(){var p=document.getElementById('todayPick'),w=document.querySelector('.wrap'),h=document.querySelector('.heroL');if(!p||!w||!h)return;if(mq.matches){if(p.parentNode!==w)w.appendChild(p);}else if(p.parentNode!==h){h.appendChild(p);}}mv();if(mq.addEventListener)mq.addEventListener('change',mv);})();</script>
 <script src="/lang.js?v=7" defer></script>
 </body>
 </html>
