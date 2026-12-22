@@ -1,7 +1,7 @@
 {
  "name": "FoodSearch KR 전국 맛집 지도",
  "short_name": "FoodSearch KR",
- "description": "지역별 인기 맛집 TOP10, 백년가게, 근처 주차장, 오늘 날씨를 지도에서 한 번에",
+ "description": "백년가게, 주변 음식점, 근처 주차장, 오늘 날씨를 지도에서 한 번에",
  "lang": "ko",
  "start_url": "/?source=app",
  "scope": "/",

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FoodSearch KR | 전국 맛집 지도 · 지역별 TOP10 · 백년가게 · 오늘 날씨</title>
-<meta name="description" content="우리나라 지도에서 지역을 누르면 그 지역 맛집 TOP10, 정부 인증 백년가게 목록, 오늘 날씨를 한 번에. 동네 이름으로 검색하면 주변 음식점도 바로 찾을 수 있어요.">
+<title>FoodSearch KR | 전국 맛집 지도 · 백년가게 · 주차장 · 오늘 날씨</title>
+<meta name="description" content="우리나라 지도에서 지역을 누르면 정부 인증 백년가게 목록, 가까운 공영주차장, 오늘 날씨를 한 번에. 동네 이름으로 검색하면 주변 음식점도 바로 찾을 수 있어요.">
 <link rel="canonical" href="https://foodsearchkr.com/">
 <link rel="alternate" hreflang="ko" href="https://foodsearchkr.com/">
 <link rel="alternate" hreflang="en" href="https://foodsearchkr.com/en/">
@@ -13,13 +13,13 @@
 <link rel="alternate" hreflang="x-default" href="https://foodsearchkr.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FoodSearch KR">
-<meta property="og:title" content="FoodSearch KR | 전국 맛집 지도 · 지역별 TOP10 · 백년가게">
-<meta property="og:description" content="우리나라 지도에서 지역을 누르면 그 지역 맛집 TOP10, 정부 인증 백년가게 목록, 오늘 날씨를 한 번에. 동네 이름으로 검색하면 주변 음식점도 바로 찾을 수 있어요.">
+<meta property="og:title" content="FoodSearch KR | 전국 맛집 지도 · 백년가게 · 주차장">
+<meta property="og:description" content="우리나라 지도에서 지역을 누르면 정부 인증 백년가게 목록, 가까운 공영주차장, 오늘 날씨를 한 번에. 동네 이름으로 검색하면 주변 음식점도 바로 찾을 수 있어요.">
 <meta property="og:url" content="https://foodsearchkr.com/">
 <meta property="og:image" content="https://foodsearchkr.com/img/hero.jpg">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FoodSearch KR","alternateName":"푸드서치","url":"https://foodsearchkr.com/","inLanguage":"ko-KR","description":"우리나라 지도에서 지역을 누르면 그 지역 맛집 TOP10, 정부 인증 백년가게 목록, 오늘 날씨를 한 번에. 동네 이름으로 검색하면 주변 음식점도 바로 찾을 수 있어요.","potentialAction":{"@type":"SearchAction","target":"https://foodsearchkr.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"FoodSearch KR","alternateName":"푸드서치","url":"https://foodsearchkr.com/","inLanguage":"ko-KR","description":"우리나라 지도에서 지역을 누르면 정부 인증 백년가게 목록, 가까운 공영주차장, 오늘 날씨를 한 번에. 동네 이름으로 검색하면 주변 음식점도 바로 찾을 수 있어요.","potentialAction":{"@type":"SearchAction","target":"https://foodsearchkr.com/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <!--
   [수익화] Google AdSense 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 ID로 바꾸세요.
@@ -238,7 +238,7 @@
     <img class="heroM" src="img/hero.jpg" alt="">
     <div class="heroL">
       <h1>오늘 어디서 먹지?<br>동네 이름으로 찾아보세요</h1>
-      <p>지역별 인기 맛집 TOP10 · 정부 인증 백년가게 <b id="baekTotal">1,100여</b>곳 · 가게마다 <b>가장 가까운 주차장</b>과 요금까지 한 번에</p>
+      <p>정부 인증 백년가게 <b id="baekTotal">1,100여</b>곳 · 동네 주변 음식점 · 가게마다 <b>가장 가까운 주차장</b>과 요금까지 한 번에</p>
       <form class="bigsearch" id="searchForm">
         <input id="q" aria-label="지역·동네 검색" placeholder="지역·동네 검색 (예: 전주, 해운대, 성수동, 강남역)" autocomplete="off">
         <button>검색</button>
@@ -258,8 +258,7 @@
       <div class="wxcard" id="wxcard" style="display:none"></div>
     </div>
     <div class="tabs">
-      <button data-t="top" class="on">맛집 TOP10</button>
-      <button data-t="baek">백년가게</button>
+      <button data-t="baek" class="on">백년가게</button>
       <button data-t="near">주변 음식점</button>
       <button data-t="park">주차장</button>
     </div>
@@ -288,14 +287,14 @@
 
 <section class="posts">
   <div class="postsHead"><h2>맛집 글</h2><a href="posts/">전체 보기 →</a></div>
-  <div class="postsGrid"><a class="postCard" href="posts/busan-haeundae-horang2-gelatteok.html"><img src="posts/img/horang2-gelatteok.jpg" alt="" loading="lazy"><b>해운대 호랑이젤라떡, 얇고 쫀득한 피의 젤라또 찹쌀떡 직접 먹어 본 후기</b><span>부산 해운대구 미포 호랑이젤라떡 후기. 피가 얇고 쫀득쫀득하고 속 아이스크림이 부드러운 젤라떡, 맛 종류가 다양해 골라 먹는 재미가 있는 디저트 가게.</span></a><a class="postCard" href="posts/gwangju-top10-2026-11.html"><img src="img/t-banchan.jpg" alt="" loading="lazy"><b>광주 맛집 TOP10: 상위 4곳은 같고, 현지인은 뷔페와 수완지구 (2026년 11월)</b><span>광주 현지인·여행객이 내비로 많이 찾은 음식점 순위. 10곳 중 6곳이 겹치고 상위 4곳은 같다. 현지인 순위엔 뷔페 4곳, 여행객은 쌈밥·국밥·오리탕.</span></a><a class="postCard" href="posts/incheon-top10-2026-11.html"><img src="img/t-naengmyeon.jpg" alt="" loading="lazy"><b>인천 맛집 TOP10: 현지인은 송도, 여행객은 강화·영종 섬 (2026년 11월)</b><span>인천 현지인·여행객이 내비로 많이 찾은 음식점 순위. 10곳 중 7곳이 겹치고, 현지인은 송도 빵집, 여행객은 강화·영종·모도.</span></a><a class="postCard" href="posts/seoul-gosokterminal-sugarskull.html"><img src="posts/img/sugarskull-fajita.jpg" alt="" loading="lazy"><b>고속터미널 슈가스컬 센트럴시티점, 푸짐한 멕시칸 직접 먹어 본 후기</b><span>서울 서초구 고속터미널역 파미에스테이션 슈가스컬 센트럴시티점 후기. 양이 푸짐하고 맛도 좋고, 멕시코 축제 느낌의 분위기가 최고였던 멕시칸 레스토랑.</span></a><a class="postCard" href="posts/gangwon-sokcho-googoo-mulhoe.html"><img src="posts/img/googoo-mulhoe.jpg" alt="" loading="lazy"><b>속초 구구집 모듬물회, 푸짐하고 숙성 잘된 회 직접 먹어 본 후기</b><span>강원 속초 영랑동 구구집 모듬물회 후기. 비주얼부터 푸짐하고, 전체적인 식감이 좋고 회 숙성이 잘된 물회.</span></a><a class="postCard" href="posts/seoul-namyeong-toma-ramen.html"><img src="posts/img/toma-ramen.jpg" alt="" loading="lazy"><b>남영역 토마라멘, 토핑 수북한 토마토라멘 직접 먹어 본 후기</b><span>서울 용산구 남영역 근처 토마라멘 용산본점 후기. 낯설 것 같은 토마토라멘인데 토핑이 수북하고, 가볍게 먹기 좋은 깔끔한 맛.</span></a></div>
+  <div class="postsGrid"><a class="postCard" href="posts/busan-haeundae-horang2-gelatteok.html"><img src="posts/img/horang2-gelatteok.jpg" alt="" loading="lazy"><b>해운대 호랑이젤라떡, 얇고 쫀득한 피의 젤라또 찹쌀떡 직접 먹어 본 후기</b><span>부산 해운대구 미포 호랑이젤라떡 후기. 피가 얇고 쫀득쫀득하고 속 아이스크림이 부드러운 젤라떡, 맛 종류가 다양해 골라 먹는 재미가 있는 디저트 가게.</span></a><a class="postCard" href="posts/seoul-gosokterminal-sugarskull.html"><img src="posts/img/sugarskull-fajita.jpg" alt="" loading="lazy"><b>고속터미널 슈가스컬 센트럴시티점, 푸짐한 멕시칸 직접 먹어 본 후기</b><span>서울 서초구 고속터미널역 파미에스테이션 슈가스컬 센트럴시티점 후기. 양이 푸짐하고 맛도 좋고, 멕시코 축제 느낌의 분위기가 최고였던 멕시칸 레스토랑.</span></a><a class="postCard" href="posts/gangwon-sokcho-googoo-mulhoe.html"><img src="posts/img/googoo-mulhoe.jpg" alt="" loading="lazy"><b>속초 구구집 모듬물회, 푸짐하고 숙성 잘된 회 직접 먹어 본 후기</b><span>강원 속초 영랑동 구구집 모듬물회 후기. 비주얼부터 푸짐하고, 전체적인 식감이 좋고 회 숙성이 잘된 물회.</span></a><a class="postCard" href="posts/seoul-namyeong-toma-ramen.html"><img src="posts/img/toma-ramen.jpg" alt="" loading="lazy"><b>남영역 토마라멘, 토핑 수북한 토마토라멘 직접 먹어 본 후기</b><span>서울 용산구 남영역 근처 토마라멘 용산본점 후기. 낯설 것 같은 토마토라멘인데 토핑이 수북하고, 가볍게 먹기 좋은 깔끔한 맛.</span></a><a class="postCard" href="posts/seoul-namyeong-niau-donkatsu.html"><img src="posts/img/niau-donkatsu.jpg" alt="" loading="lazy"><b>남영동 니아우, 입에서 녹는 돈카츠 직접 먹어 본 후기</b><span>서울 용산구 남영동 일식 돈카츠 전문점 니아우 후기. 입에서 녹는 고기, 바삭바삭한 튀김옷, 재방문 의사 100%.</span></a><a class="postCard" href="posts/seoul-geumcheon-wondajeong-jjukkumi.html"><img src="posts/img/wondajeong-jjukkumi.jpg" alt="" loading="lazy"><b>금천구 시흥사거리 원다정 쭈꾸미, 불맛 나는 대창 쭈꾸미 직접 먹어 본 후기</b><span>서울 금천구 시흥사거리 원다정 쭈꾸미 대창 쭈꾸미 후기. 대창과 쭈꾸미가 함께 나오고, 적당히 맵고 불맛이 나는 양념에 통통한 쭈꾸미.</span></a></div>
 </section>
 <footer><div class="in">
   <div><a href="/en/" hreflang="en" lang="en" style="font-weight:700">English guide for visitors to Korea →</a> · <a href="/ja/" hreflang="ja" lang="ja" style="font-weight:700">日本語ガイド →</a> · <a href="/zh/" hreflang="zh-CN" lang="zh-CN" style="font-weight:700">中文指南 →</a></div>
   <div>백년가게: 중소벤처기업부·소상공인시장진흥공단 지정 현황 (공공데이터포털, 2026-08-20 기준, 이용허락범위 제한 없음). 음식점 여부는 업체명·업종으로 분류해 일부 오차가 있을 수 있어요.</div>
-  <div>주차장: 국토교통부·지방자치단체 전국주차장정보표준데이터 (공공데이터포털, 이용허락범위 제한 없음). 요금은 고시 기준이라 현장 요금과 다를 수 있고, 실시간 빈자리 정보는 아니에요.</div>
+  <div>주차장: 국토교통부·지방자치단체 전국주차장정보표준데이터 (공공데이터포털). 요금은 고시 기준이라 현장 요금과 다를 수 있고, 실시간 빈자리 정보는 아니에요.</div>
   <div>날씨: <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0) · 상세 지도·주변 음식점: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL) · 행정구역 경계: Natural Earth</div>
-  <div>인기 맛집 TOP10: 한국관광공사 대한민국 구석구석 맛집차트 (티맵 내비게이션 음식점 검색 순위, 직전월 기준). 별점·맛 평가 순위가 아니며 차량 이동 기준이라 실제 방문자 수와 다를 수 있어요. 광고·협찬을 받지 않았어요. 영업시간·정보는 바뀔 수 있으니 방문 전 확인하세요. · 음식 일러스트는 AI로 그린 이미지예요 · <a href="posts/">맛집 글</a> · <a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></div>
+  <div>FoodSearch KR은 가게로부터 광고비·협찬을 받지 않았어요. 영업시간·정보는 바뀔 수 있으니 방문 전 확인하세요. · 음식 일러스트는 AI로 그린 이미지예요 · <a href="posts/">맛집 글</a> · <a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a></div>
 </div></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -322,7 +321,7 @@ function wxCardHtml(w) {
     <div class="ds">${WXT(w.sym)}<br>최고 ${w.hi}° / 최저 ${w.lo}°${w.rain ? `<br>6시간 강수 ${w.rain}mm` : ""}</div><div class="tip">${wxTip(w)}</div>`;
 }
 
-let GEO = null, BAEK = [], WX = { regions: {} }, cur = null, tab = "top", sgg = "", kw = "";
+let GEO = null, BAEK = [], WX = { regions: {} }, cur = null, tab = "baek", sgg = "", kw = "";
 let TOP10 = null, topType = "local", topShown = [];
 
 Promise.all([
@@ -365,8 +364,6 @@ function drawKorea() {
 }
 const POSTS = [
   { s: "busan-haeundae-horang2-gelatteok", r: "부산", t: "해운대 호랑이젤라떡 디저트 후기", c: "직접 후기" },
-  { s: "gwangju-top10-2026-11", r: "광주", t: "광주 TOP10, 상위 4곳 같고 현지인은 뷔페·수완", c: "지역 순위" },
-  { s: "incheon-top10-2026-11", r: "인천", t: "인천 TOP10, 현지인은 송도 여행객은 강화·영종", c: "지역 순위" },
   { s: "seoul-gosokterminal-sugarskull", r: "서울", t: "고속터미널 슈가스컬 멕시칸 후기", c: "직접 후기" },
   { s: "gangwon-sokcho-googoo-mulhoe", r: "강원", t: "속초 구구집 모듬물회 후기", c: "직접 후기" },
   { s: "seoul-namyeong-toma-ramen", r: "서울", t: "남영역 토마라멘 토마토라멘 후기", c: "직접 후기" },
@@ -375,16 +372,6 @@ const POSTS = [
   { s: "seoul-sindorim-bistro-luda", r: "서울", t: "신도림 비스트로루다 문어 로제파스타 후기", c: "직접 후기" },
   { s: "ansan-bigeumdo-bangeo", r: "경기", t: "안산 본오동 비금도횟집 방어회 후기", c: "직접 후기" },
   { s: "anyang-gunpo-review-1", r: "경기", t: "안양·군포 맛집 3곳 직접 먹어 본 후기", c: "직접 후기" },
-  { s: "gyeonggi-top10-2026-11", r: "경기", t: "경기 TOP10, 북한강 드라이브와 일산 칼국수", c: "지역 순위" },
-  { s: "gyeongnam-top10-2026-11", r: "경남", t: "경남 TOP10, 현지인은 김해 여행객은 마산·진주", c: "지역 순위" },
-  { s: "jeonnam-top10-2026-11", r: "전남", t: "전남 TOP10, 나주곰탕·담양 갈비·여수 게장", c: "지역 순위" },
-  { s: "daegu-top10-2026-11", r: "대구", t: "대구 TOP10, 현지인과 여행객이 가장 다른 도시", c: "지역 순위" },
-  { s: "jeonbuk-top10-2026-11", r: "전북", t: "전북 TOP10, 군산 빵·짬뽕과 전주 콩나물국밥", c: "지역 순위" },
-  { s: "gyeongbuk-top10-2026-11", r: "경북", t: "경북 TOP10, 여행객은 경주로", c: "지역 순위" },
-  { s: "jeju-top10-2026-11", r: "제주", t: "제주 TOP10, 현지인과 여행객 8곳이 겹친다", c: "지역 순위" },
-  { s: "busan-top10-2026-11", r: "부산", t: "부산 TOP10, 돼지국밥은 모두가 찾는다", c: "지역 순위" },
-  { s: "gangwon-top10-2026-11", r: "강원", t: "강원 TOP10, 순두부·닭갈비·커피", c: "지역 순위" },
-  { s: "seoul-top10-2026-11", r: "서울", t: "서울 TOP10, 현지인은 갈비 여행객은 노포", c: "지역 순위" },
   { s: "winter-gukbap-baek100", t: "추운 날 국밥·곰탕 백년가게 64곳", c: "백년가게" },
   { s: "naengmyeon-makguksu-baek100", r: "강원", t: "냉면·막국수·밀면 백년가게 57곳", c: "백년가게" },
   { s: "baek100-guide", t: "백년가게란? 전국 1,136곳 현황", c: "백년가게" },
@@ -428,7 +415,7 @@ function selectRegion(k) {
     const w = WX.regions?.[k];
     $("wxcard").style.display = w ? "flex" : "none"; if (w) $("wxcard").innerHTML = wxCardHtml(w);
   }
-  setTab(tab === "near" ? "top" : tab);
+  setTab(tab === "near" ? "baek" : tab);
 }
 function setTab(t) {
   tab = t;
@@ -583,6 +570,8 @@ function showParkOnMap(rows) {
   pLayer.clearLayers(); rows.forEach((r) => parkMarker(r).addTo(pLayer));
 }
 // 백년가게 등 주소만 있는 가게: 주소 위치를 찾아 반경 1km 주차장
+let _nomT = 0;
+async function nomFetch(u) { const w = _nomT + 1100 - Date.now(); if (w > 0) await new Promise((r) => setTimeout(r, w)); _nomT = Date.now(); return fetch(u); }
 async function parkNearAddress(x) {
   cur = x.s; showDetail(); tab = "park";
   document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === "park"));
@@ -592,7 +581,7 @@ async function parkNearAddress(x) {
   const tries = [x.a.replace(/\(.*?\)/g, "").replace(/,.*$/, "").trim(), x.a.split(/\s+/).slice(0, 4).join(" "), x.a.split(/\s+/).slice(0, 3).join(" ")];
   let pt = null;
   for (const q of tries) {
-    try { const j = await (await fetch("https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=1&q=" + encodeURIComponent(q))).json(); if (j.length) { pt = [+j[0].lat, +j[0].lon]; break; } } catch (_) {}
+    try { const j = await (await nomFetch("https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=1&q=" + encodeURIComponent(q))).json(); if (j.length) { pt = [+j[0].lat, +j[0].lon]; break; } } catch (_) {}
   }
   if (!pt) { $("status").textContent = "가게 위치를 찾지 못했어요. '주차장' 탭에서 시·군·구로 찾아보세요."; return; }
   return parkNearPoint(x.n, x.s, pt, x.a);
@@ -631,7 +620,7 @@ function showDetail() {
   $("svgmap").style.display = "none"; $("leaf").style.display = "block"; $("legend").style.display = "none"; $("hint").style.display = "none";
   $("btnKorea").classList.remove("on"); $("btnDetail").classList.add("on"); ensureLeaflet(); setTimeout(() => lmap.invalidateSize(), 50);
 }
-$("btnKorea").onclick = () => { showKorea(); if (tab === "near") setTab("top"); };
+$("btnKorea").onclick = () => { showKorea(); if (tab === "near") setTab("baek"); };
 $("btnDetail").onclick = () => { showDetail(); if (cur) lmap.setView(CENTER[cur], 14); };
 $("areaBtn").onclick = () => searchBounds(lmap.getBounds(), "이 지역");
 function setTabNear() { tab = "near"; $("tools").style.display = "none"; document.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === "near")); }
@@ -710,8 +699,8 @@ $("list").onclick = (e) => {
 // ===== 검색 =====
 async function geocode(q) {
   const base = "https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=10&accept-language=ko&q=" + encodeURIComponent(q);
-  let j = await (await fetch(base + "&featureType=settlement")).json();
-  if (!j.length) j = (await (await fetch(base)).json()).filter((x) => ["boundary", "place", "tourism", "railway", "amenity", "leisure", "landuse"].includes(x.class) && x.type !== "bus_stop");
+  let j = await (await nomFetch(base + "&featureType=settlement")).json();
+  if (!j.length) j = (await (await nomFetch(base)).json()).filter((x) => ["boundary", "place", "tourism", "railway", "amenity", "leisure", "landuse"].includes(x.class) && x.type !== "bus_stop");
   if (!j.length) throw new Error(`'${q}' 지역을 찾지 못했어요. 시/구/동 이름으로 다시 검색해 보세요.`);
   const [s, n, w, e] = j[0].boundingbox.map(Number);
   if (n - s < 0.01) { const la = (s + n) / 2, lo = (w + e) / 2; return L.latLngBounds([la - 0.01, lo - 0.012], [la + 0.01, lo + 0.012]); }
