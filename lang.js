@@ -134,7 +134,7 @@
     mark();
     var w = document.createElement('span'); w.className='fs-lang notranslate'; w.setAttribute('translate','no');
     w.setAttribute('role','group'); w.setAttribute('aria-label','Language / 언어');
-    w.innerHTML='<a href="?hl=ko" data-l="ko" lang="ko" aria-label="한국어" title="한국어">KOR</a><a href="?hl=en" data-l="en" lang="en" aria-label="English" title="English">ENG</a><a href="?hl=zh-CN" data-l="zh-CN" lang="zh-CN" aria-label="中文" title="中文">CHN</a><a href="?hl=ja" data-l="ja" lang="ja" aria-label="日本語" title="日本語">JPN</a>';
+    w.innerHTML='<a href="?hl=ko" data-l="ko" lang="ko" aria-label="한국어" title="한국어">한국어</a><a href="?hl=en" data-l="en" lang="en" aria-label="English" title="English">English</a><a href="?hl=zh-CN" data-l="zh-CN" lang="zh-CN" aria-label="中文" title="中文">中文</a><a href="?hl=ja" data-l="ja" lang="ja" aria-label="日本語" title="日本語">日本語</a>';
     var on=w.querySelector('[data-l="'+CUR+'"]'); on.className='on'; on.setAttribute('aria-current','true');
     w.addEventListener('click', function(e){ var t=e.target.closest('a'); if(t) { e.preventDefault(); setLang(t.getAttribute('data-l')); } });
     var host = document.querySelector('header nav') || document.querySelector('.top .nav');
