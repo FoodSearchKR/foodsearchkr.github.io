@@ -4,7 +4,7 @@
 - 이미지: Pillow, 영상: ffmpeg, 업로드: YouTube Data API v3
 - 실행: GitHub Actions 가 매일 자동 실행 (.github/workflows/daily-short.yml)
 필요 환경변수: SITE_URL, YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
-선택: YT_PRIVACY (public / unlisted / private, 기본 public), DRY_RUN=1 이면 업로드 없이 영상만 생성
+선택: YT_PRIVACY (public / unlisted / private, 기본 private, 공개 전환은 사용자 확인 후), DRY_RUN=1 이면 업로드 없이 영상만 생성
 """
 import datetime, json, os, random, subprocess, time, urllib.parse, urllib.request
 from PIL import Image, ImageDraw, ImageFont
@@ -138,7 +138,7 @@ def upload(video, region, places):
     body = {
         "snippet": {"title": f"오늘의 {region} 음식점 5곳 #shorts"[:100], "description": desc,
                     "tags": ["맛집", f"{region}맛집", "맛집지도", "shorts"], "categoryId": "19", "defaultLanguage": "ko"},
-        "status": {"privacyStatus": os.environ.get("YT_PRIVACY", "public"), "selfDeclaredMadeForKids": False},
+        "status": {"privacyStatus": (os.environ.get("YT_PRIVACY") or "private"), "selfDeclaredMadeForKids": False},
     }
     req = yt.videos().insert(part="snippet,status", body=body, media_body=MediaFileUpload(video, chunksize=-1, resumable=True))
     resp = None
