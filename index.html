@@ -699,9 +699,18 @@ $("list").onclick = (e) => {
 
 // ===== 검색 =====
 async function geocode(q) {
-  const base = "https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=10&accept-language=ko&q=" + encodeURIComponent(q);
-  let j = await (await nomFetch(base + "&featureType=settlement")).json();
-  if (!j.length) j = (await (await nomFetch(base)).json()).filter((x) => ["boundary", "place", "tourism", "railway", "amenity", "leisure", "landuse"].includes(x.class) && x.type !== "bus_stop");
+  const base = "https://nominatim.openstreetmap.org/search?format=json&countrycodes=kr&limit=10&accept-language=ko&q=";
+  const get = async (s, extra = "") => (await (await nomFetch(base + encodeURIComponent(s) + extra)).json());
+  const AREA = ["boundary", "place", "tourism", "railway", "amenity", "leisure", "landuse"];
+  const area = (arr) => arr.filter((x) => AREA.includes(x.class) && x.type !== "bus_stop" && !(x.class === "landuse" && x.type === "construction"));
+  let j = await get(q, "&featureType=settlement"), all = null;
+  // 역 이름(예: 강남역)은 OSM에 '강남'으로 올라 있는 경우가 많아 역을 먼저 찾음
+  if (!j.length && /역$/.test(q) && q.length >= 3) j = (await get(q.slice(0, -1))).filter((x) => x.class === "railway" && /station|halt/.test(x.type));
+  if (!j.length) { all = await get(q); j = area(all); }
+  // 'OO동'이 OSM에 'OO동1가'처럼 나뉘어 있는 경우(예: 성수동)
+  if (!j.length && /동$/.test(q)) j = area(await get(q + "1가"));
+  // 거리·골목 이름(예: 을지로, 황리단길)은 도로·정류장 위치로 찾음
+  if (!j.length && all) j = all.filter((x) => x.class === "highway" && x.type !== "bus_stop").concat(all.filter((x) => x.type === "bus_stop"));
   if (!j.length) throw new Error(`'${q}' 지역을 찾지 못했어요. 시/구/동 이름으로 다시 검색해 보세요.`);
   const [s, n, w, e] = j[0].boundingbox.map(Number);
   if (n - s < 0.01) { const la = (s + n) / 2, lo = (w + e) / 2; return L.latLngBounds([la - 0.01, lo - 0.012], [la + 0.01, lo + 0.012]); }
