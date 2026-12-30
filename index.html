@@ -73,7 +73,7 @@
   .rhead h2 { margin:0; font-size:22px; letter-spacing:-.5px; }
   .rhead .sub { font-size:13px; color:var(--muted); margin-top:2px; }
   .wxcard { margin-top:10px; display:flex; align-items:center; gap:12px; background:var(--bg); border-radius:10px; padding:10px 12px; }
-  .wxcard .ic { font-size:34px; }
+  .wxcard .ic { font-size:34px; line-height:0; }
   .wxcard .tp { font-size:26px; font-weight:800; }
   .wxcard .ds { font-size:12px; color:#495057; line-height:1.5; }
   .wxcard .tip { margin-left:auto; font-size:12px; font-weight:700; color:var(--main); text-align:right; max-width:130px; }
@@ -121,7 +121,9 @@
   .empty { color:var(--muted); font-size:14px; }
   .pbadge { flex:none; width:24px; height:24px; border-radius:6px; background:#1c7ed6; color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:14px; margin-top:1px; }
   .pbadge.free { background:#2f9e44; }
-  .pinfo { font-size:12px; color:#1864ab; margin-top:4px; }
+  .pk { display:inline-block; min-width:16px; height:16px; line-height:16px; border-radius:4px; background:#1c7ed6; color:#fff; font-size:11px; font-weight:800; text-align:center; margin-right:3px; vertical-align:1px; font-style:normal; }
+.wxsvg { display:block; }
+.pinfo { font-size:12px; color:#1864ab; margin-top:4px; }
   .pinfo b { color:#2f9e44; }
   .pbtn { font-size:12px; border:1px solid #a5d8ff; background:#e7f5ff; color:#1864ab; border-radius:6px; padding:2px 8px; margin-top:5px; }
   .chipb { border:1px solid var(--line); background:#f8f9fa; border-radius:14px; padding:5px 11px; font-size:13px; font-weight:700; }
@@ -306,7 +308,22 @@ const FULL = {"서울":"서울특별시","부산":"부산광역시","대구":"�
 const CENTER = {"서울":[37.5665,126.978],"부산":[35.1796,129.0756],"대구":[35.8714,128.6014],"인천":[37.4563,126.7052],"광주":[35.1595,126.8526],"대전":[36.3504,127.3845],"울산":[35.5384,129.3114],"세종":[36.48,127.289],"경기":[37.2636,127.0286],"강원":[37.8813,127.7298],"충북":[36.6424,127.489],"충남":[36.6588,126.6728],"전북":[35.8242,127.148],"전남":[34.8161,126.4629],"경북":[36.576,128.5056],"경남":[35.2281,128.6811],"제주":[33.4996,126.5312]};
 const LBL_OFF = {"서울":[0,-6],"인천":[-40,26],"경기":[20,40],"세종":[-16,-12],"대전":[12,16],"충남":[-50,6],"충북":[26,0],"부산":[12,8],"울산":[14,-4],"경남":[-12,0]};
 const QUICK = ["서울","부산","제주","전주","강릉","경주","여수","대구","성수동","해운대"];
-const WXI = (s) => !s ? "" : /thunder/.test(s) ? "⛈️" : /snow/.test(s) ? "❄️" : /sleet/.test(s) ? "🌨️" : /rain/.test(s) ? "🌧️" : /fog/.test(s) ? "🌫️" : /partlycloudy/.test(s) ? "⛅" : /fair/.test(s) ? "🌤️" : /clearsky/.test(s) ? "☀️" : /cloudy/.test(s) ? "☁️" : "🌡️";
+const WXK = (s) => !s ? "" : /thunder/.test(s) ? "storm" : /snow/.test(s) ? "snow" : /sleet/.test(s) ? "sleet" : /rain/.test(s) ? "rain" : /fog/.test(s) ? "fog" : /partlycloudy/.test(s) ? "partly" : /fair/.test(s) ? "fair" : /clearsky/.test(s) ? "clear" : /cloudy/.test(s) ? "cloudy" : "temp";
+const WX_SUN = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fab005"/><g stroke="#fab005" stroke-width="2" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => { const t = a * Math.PI / 180, r1 = r + 2.2, r2 = r + 4.4; return `<line x1="${(cx + r1 * Math.cos(t)).toFixed(1)}" y1="${(cy + r1 * Math.sin(t)).toFixed(1)}" x2="${(cx + r2 * Math.cos(t)).toFixed(1)}" y2="${(cy + r2 * Math.sin(t)).toFixed(1)}"/>`; }).join("")}</g>`;
+const WX_CLOUD = (dy, c) => `<path transform="translate(0 ${dy})" d="M7 19h10.5a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.4 11.1 4 4 0 0 0 7 19z" fill="${c || "#adb5bd"}"/>`;
+const WX_SVG = {
+  clear: WX_SUN(12, 12, 5),
+  fair: WX_SUN(9, 9, 4) + WX_CLOUD(2, "#ced4da"),
+  partly: WX_SUN(8, 8, 3.6) + WX_CLOUD(1, "#adb5bd"),
+  cloudy: WX_CLOUD(-1, "#adb5bd"),
+  rain: WX_CLOUD(-4, "#adb5bd") + '<g stroke="#339af0" stroke-width="2" stroke-linecap="round"><line x1="8" y1="17.5" x2="7" y2="21"/><line x1="12.5" y1="17.5" x2="11.5" y2="21"/><line x1="17" y1="17.5" x2="16" y2="21"/></g>',
+  sleet: WX_CLOUD(-4, "#adb5bd") + '<g stroke="#339af0" stroke-width="2" stroke-linecap="round"><line x1="8" y1="17.5" x2="7" y2="21"/><line x1="16" y1="17.5" x2="15" y2="21"/></g><circle cx="12" cy="19.5" r="1.6" fill="#74c0fc"/>',
+  snow: WX_CLOUD(-4, "#adb5bd") + '<g fill="#74c0fc"><circle cx="8" cy="19" r="1.6"/><circle cx="12.5" cy="21" r="1.6"/><circle cx="17" cy="19" r="1.6"/></g>',
+  storm: WX_CLOUD(-4, "#868e96") + '<path d="M13 14l-3.5 5h3l-1.5 4 4.5-6h-3l1.5-3z" fill="#fcc419"/>',
+  fog: '<g stroke="#adb5bd" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="3" y1="12.5" x2="19" y2="12.5"/><line x1="5" y1="17" x2="21" y2="17"/></g>',
+  temp: '<rect x="10" y="3" width="4" height="12" rx="2" fill="none" stroke="#868e96" stroke-width="1.8"/><circle cx="12" cy="17.5" r="3.5" fill="#fa5252"/><rect x="11.2" y="8" width="1.6" height="8" fill="#fa5252"/>',
+};
+const WXI = (s, size = 36) => { const k = WXK(s); return k ? `<svg class="wxsvg" width="${size}" height="${size}" viewBox="0 0 24 24" role="img" aria-label="${WXT(s) || "날씨"}">${WX_SVG[k]}</svg>` : ""; };
 const WXT = (s) => !s ? "" : /thunder/.test(s) ? "뇌우" : /heavysnow/.test(s) ? "많은 눈" : /snow/.test(s) ? "눈" : /sleet/.test(s) ? "진눈깨비" : /heavyrain/.test(s) ? "강한 비" : /lightrain/.test(s) ? "약한 비" : /rain/.test(s) ? "비" : /fog/.test(s) ? "안개" : /partlycloudy/.test(s) ? "구름 조금" : /fair/.test(s) ? "대체로 맑음" : /clearsky/.test(s) ? "맑음" : /cloudy/.test(s) ? "흐림" : "";
 function wxTip(w) {
   if (!w) return "";
@@ -351,13 +368,15 @@ function drawKorea() {
     paths += `<path class="rg" data-r="${k}" d="${r.d}" fill="${colorFor(cnt[k] || 0, max)}"><title>${FULL[k]} · 백년가게 ${cnt[k] || 0}곳</title></path>`;
     const [dx, dy] = LBL_OFF[k] || [0, 0], w = WX.regions?.[k];
     const tc = !w ? "" : w.t <= 0 ? "#1864ab" : w.t < 10 ? "#1c7ed6" : w.t < 25 ? "#e8590c" : "#e03131";
-    labels += `<g class="pin" data-r="${k}"><rect data-r="${k}" rx="13" ry="13"></rect><text data-r="${k}" x="${r.lx + dx}" y="${r.ly + dy}"><tspan class="pn" data-r="${k}">${k}</tspan>${w ? `<tspan class="pi" data-r="${k}" dx="5">${WXI(w.sym)}</tspan><tspan class="pt" data-r="${k}" dx="3" style="fill:${tc}">${w.t}°</tspan>` : ""}</text></g>`;
+    labels += `<g class="pin" data-r="${k}"><rect data-r="${k}" rx="13" ry="13"></rect><text data-r="${k}" x="${r.lx + dx}" y="${r.ly + dy}"><tspan class="pn" data-r="${k}">${k}</tspan>${w ? `<tspan class="pi" data-r="${k}" data-wx="${WXK(w.sym)}" dx="5">\u2003</tspan><tspan class="pt" data-r="${k}" dx="3" style="fill:${tc}">${w.t}°</tspan>` : ""}</text></g>`;
   }
   svg.innerHTML = paths + labels;
   svg.querySelectorAll(".pin").forEach((g) => {
     const t = g.querySelector("text"), b = t.getBBox(), rc = g.querySelector("rect");
     const pw = b.width || 80, ph = b.height || 20, px = b.width ? b.x : (+t.getAttribute("x") - 40), py = b.height ? b.y : (+t.getAttribute("y") - 15);
     rc.setAttribute("x", px - 9); rc.setAttribute("y", py - 4); rc.setAttribute("width", pw + 18); rc.setAttribute("height", ph + 8);
+    const pi = t.querySelector(".pi");
+    if (pi && WX_SVG[pi.dataset.wx]) { try { const e = pi.getExtentOfChar(0), sz = Math.min(e.width, e.height) * 1.05; const ic = document.createElementNS("http://www.w3.org/2000/svg", "svg"); ic.setAttribute("x", e.x + (e.width - sz) / 2); ic.setAttribute("y", e.y + (e.height - sz) / 2); ic.setAttribute("width", sz); ic.setAttribute("height", sz); ic.setAttribute("viewBox", "0 0 24 24"); ic.setAttribute("data-r", g.dataset.r); ic.style.pointerEvents = "none"; ic.innerHTML = WX_SVG[pi.dataset.wx]; g.appendChild(ic); } catch (er) {} }
   });
   svg.onclick = (e) => { const k = e.target.closest?.("[data-r]")?.dataset.r; if (k) selectRegion(k); }; svg.querySelectorAll("g.pin[data-r]").forEach((g) => { g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", g.dataset.r + " 맛집 보기"); }); svg.onkeydown = (e) => { if (e.key !== "Enter" && e.key !== " ") return; const k = e.target.closest?.("[data-r]")?.dataset.r; if (k) { e.preventDefault(); selectRegion(k); } };
   $("legend").innerHTML = `색이 진할수록 백년가게가 많은 지역<i style="background:${colorFor(1, max)}"></i>적음<i style="background:${colorFor(max, max)}"></i>많음`;
@@ -397,7 +416,7 @@ function todayPick() {
   const qy = encodeURIComponent(p.n + " " + p.a.split(" ").slice(0, 3).join(" "));
   $("todayPick").innerHTML = `<div class="lbl">오늘의 백년가게 · 30년 넘게 이어온 가게</div>
     <div class="nm">${esc(p.n)}</div><div class="ad">${esc(p.a)}${p.k ? " · " + esc(p.k) : ""}</div>${pkLine(p)}
-    <div class="row"><a href="https://map.naver.com/p/search/${qy}" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/?q=${qy}" target="_blank" rel="noopener">카카오맵</a><button id="pickPark">${p.pn ? "주차장 더 보기" : "🅿 주변 주차장"}</button><button id="pickGo">이 지역 더 보기</button></div>`;
+    <div class="row"><a href="https://map.naver.com/p/search/${qy}" target="_blank" rel="noopener">네이버지도</a><a href="https://map.kakao.com/?q=${qy}" target="_blank" rel="noopener">카카오맵</a><button id="pickPark">${p.pn ? "주차장 더 보기" : `<span class="pk" aria-hidden="true">P</span> 주변 주차장`}</button><button id="pickGo">이 지역 더 보기</button></div>`;
   $("pickGo").onclick = () => { selectRegion(p.s); sgg = p.g; setTab("baek"); scrollToMap(); };
   $("pickPark").onclick = () => { scrollToMap(); p.lat ? parkNearPoint(p.n, p.s, [p.lat, p.lng], p.a) : parkNearAddress(p); };
 }
@@ -510,7 +529,7 @@ function drawBaekList(pool) {
   const shown = pool.filter((x) => (!sgg || x.g === sgg || x.g.startsWith(sgg + " ")) && (!kw || (x.n + x.k + x.a).includes(kw)));
   $("status").textContent = `${cur ? FULL[cur] : "전국"}${sgg ? " " + sgg : ""} 백년가게(음식점) ${shown.length}곳 · 30년 이상 운영, 중소벤처기업부 인증`;
   $("list").innerHTML = shown.slice(0, 400).map((x) => `<li><span class="badge100">백년</span><div class="it">
-    <div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.a)}${x.t ? " · " + esc(x.t) : ""}</div>${x.k ? `<div class="facts slim"><div><b>대표 메뉴</b><span>${esc(x.k)}</span></div></div>` : ""}${pkLine(x)}<div class="acts">${links(x.n, x.g)}<button class="pbtn" data-bk="${BAEK.indexOf(x)}">${x.pn ? "주차장 더 보기" : "🅿 주변 주차장"}</button></div></div></li>`).join("")
+    <div class="nm">${esc(x.n)}</div><div class="meta">${esc(x.a)}${x.t ? " · " + esc(x.t) : ""}</div>${x.k ? `<div class="facts slim"><div><b>대표 메뉴</b><span>${esc(x.k)}</span></div></div>` : ""}${pkLine(x)}<div class="acts">${links(x.n, x.g)}<button class="pbtn" data-bk="${BAEK.indexOf(x)}">${x.pn ? "주차장 더 보기" : `<span class="pk" aria-hidden="true">P</span> 주변 주차장`}</button></div></div></li>`).join("")
     || `<li class="empty">조건에 맞는 백년가게가 없어요.</li>`;
 }
 
@@ -675,7 +694,7 @@ async function searchBounds(b, label) {
       for (const p of places) {
         let nb = null, nd = 1e9;
         for (const r of pk) { const d = distM(p.lat, p.lng, r[1], r[2]); if (d < nd) { nd = d; nb = r; } }
-        if (nb && nd <= 500) document.querySelector(`#list li[data-id="${p.id}"] .it`)?.insertAdjacentHTML("beforeend", `<div class="pinfo">🅿 ${esc(nb[0])} ${fmtD(nd)} · ${feeTxt(nb)}</div>`);
+        if (nb && nd <= 500) document.querySelector(`#list li[data-id="${p.id}"] .it`)?.insertAdjacentHTML("beforeend", `<div class="pinfo"><span class="pk" aria-hidden="true">P</span> ${esc(nb[0])} ${fmtD(nd)} · ${feeTxt(nb)}</div>`);
       }
     }
   } catch (err) { $("status").textContent = err.message; }
